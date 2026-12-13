@@ -8,7 +8,7 @@ from datetime import date
 from enum import StrEnum
 from typing import Annotated, Literal
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, WithJsonSchema, model_validator
 
 from .version import SCHEMA_VERSION
 
@@ -325,7 +325,8 @@ class CoverageTeam(BaseModel):
 class CoverageIndex(BaseModel):
     model_config = _CONFIG
 
-    version: Literal[1] = 1
+    # Pydantic 2.7 also emits a redundant singleton enum for Literal[1].
+    version: Annotated[Literal[1], WithJsonSchema({"type": "integer", "const": 1}, mode="serialization")] = 1
     teams: list[CoverageTeam]
 
 

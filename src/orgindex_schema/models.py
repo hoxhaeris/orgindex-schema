@@ -165,6 +165,7 @@ class EmployeeEntry(BaseModel):
     possible_github_ids: list[str] = Field(default_factory=list)
     manager_uid: str | None = None
     slack_uid: str | None = None
+    rhat_geo: str | None = None
     timezone: str | None = None
 
 

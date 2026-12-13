@@ -21,6 +21,9 @@ def test_coverage_fixture_roundtrips(coverage_data: dict) -> None:
     route, assignment = parent.entries[0], child.entries[0]
     assert isinstance(route, DelegatedCoverage) and route.team == child.path
     assert isinstance(assignment, PersonCoverage) and assignment.backup == "example-backup"
+    employees = index.lookups.employees
+    assert employees[assignment.owner].rhat_geo == "EMEA"
+    assert employees[assignment.backup].timezone == "Asia/Tokyo"
 
 
 def test_older_index_has_no_coverage(sample_data: dict) -> None:
@@ -47,6 +50,7 @@ def test_invalid_coverage_entry_fails_conformance(fields: dict, coverage_data: d
 
 def test_pii_free_producer_must_omit_coverage(coverage_data: dict) -> None:
     coverage_data["metadata"]["pii_free"] = True
+    coverage_data["lookups"]["employees"] = {}
     assert any("indexes.coverage" in problem for problem in conformance_problems(coverage_data))
     del coverage_data["indexes"]["coverage"]
     assert conformance_problems(coverage_data) == []

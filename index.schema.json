@@ -460,6 +460,18 @@
           "title": "Possible Github Ids",
           "type": "array"
         },
+        "rhat_geo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rhat Geo"
+        },
         "slack_uid": {
           "anyOf": [
             {

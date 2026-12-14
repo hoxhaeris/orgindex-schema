@@ -1,7 +1,7 @@
 {
   "$defs": {
     "ComponentEntry": {
-      "description": "Components are not identity-mapped, so they carry no ``stable_id``/``parent_id``.",
+      "description": "Components are not identity-mapped, so they carry no ``stable_id``/``parent_id``.\n\nFor ``component.type.name == \"cloud_service\"``, ``name`` is the exact\n``service-name`` account tag value. Use it as the key in both\n``lookups.components`` and ``indexes.component_ownership``. An unowned\nservice has a component entry but no ownership entry.",
       "properties": {
         "component": {
           "anyOf": [
@@ -768,7 +768,7 @@
           "type": "boolean"
         },
         "schema_version": {
-          "default": "0.1.0",
+          "default": "0.1.1",
           "title": "Schema Version",
           "type": "string"
         },

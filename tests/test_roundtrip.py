@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from orgindex_schema import ComprehensiveIndexModel
+from orgindex_schema import ComprehensiveIndexModel, conformance_problems
 
 
 def roundtrip(data: dict) -> dict:
@@ -19,6 +19,27 @@ def roundtrip(data: dict) -> dict:
 
 def test_sample_index_roundtrips(sample_data: dict) -> None:
     assert roundtrip(sample_data) == sample_data
+
+
+def test_cloud_service_ownership_roundtrips() -> None:
+    data = {
+        "lookups": {
+            "components": {
+                name: {"name": name, "component": {"type": {"name": "cloud_service"}}}
+                for name in ("shared-service", "unowned")
+            },
+        },
+        "indexes": {
+            "component_ownership": {
+                "shared-service": [
+                    {"name": "Operations", "type": "team", "ownership_types": ["owner"]},
+                    {"name": "Engineering", "type": "team_group", "ownership_types": ["owner"]},
+                ],
+            },
+        },
+    }
+    assert conformance_problems(data) == []
+    assert roundtrip(data) == data
 
 
 def test_pii_free_shape_roundtrips() -> None:

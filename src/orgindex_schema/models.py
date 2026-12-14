@@ -194,7 +194,13 @@ class ComponentInner(BaseModel):
 
 
 class ComponentEntry(BaseModel):
-    """Components are not identity-mapped, so they carry no ``stable_id``/``parent_id``."""
+    """Components are not identity-mapped, so they carry no ``stable_id``/``parent_id``.
+
+    For ``component.type.name == "cloud_service"``, ``name`` is the exact
+    ``service-name`` account tag value. Use it as the key in both
+    ``lookups.components`` and ``indexes.component_ownership``. An unowned
+    service has a component entry but no ownership entry.
+    """
 
     model_config = _CONFIG
 

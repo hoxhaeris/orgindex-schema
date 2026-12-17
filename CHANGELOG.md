@@ -11,6 +11,9 @@ contract note the `SCHEMA_VERSION` transition and, for a major, link a migration
 ## [Unreleased]
 
 ### Added
+- Documented `cloud_service` components and how to find owners by the
+  `service-name` account tag. The JSON shape is unchanged
+  (`SCHEMA_VERSION` 0.1.0 → 0.1.1).
 - Release engineering: tag-driven publishing to PyPI via Trusted Publishing (OIDC),
   with build-provenance attestations; TestPyPI dry runs for pre-release tags.
 - Automated **breaking-change gate** (`scripts/schema_compat.py`, `make compat-check`)

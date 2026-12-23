@@ -1,0 +1,48 @@
+# Registry header: versions, privacy classes and the variants they allow, identity namespaces,
+# alias types and datasets. Elements live one per file under vocabularies/, records/, entities/
+# and relations/. An element declares only its privacy class; its variants follow from the class.
+version: 0.1.0
+primitive_version: 1
+
+privacy_classes:
+  organizational:
+    description: Structure any employee may see, such as team names, hierarchy, component names, Jira mappings and Slack channels.
+    variants: [pii_free, full]
+  personal:
+    description: Anything about an identifiable person, including UIDs, names, emails, handles, managers, memberships and escalation contacts.
+    variants: [full]
+  confidential:
+    description: Sensitive business content, such as customer names and free-text notes.
+    variants: [full]
+
+variants:
+  full:
+    description: Every element. Granted only to named groups and services authorized for both personal and confidential data.
+  pii_free:
+    description: Organizational elements only. The default for authenticated people and applications.
+
+namespaces:
+  id:
+    description: Entities from the identity map, by stable ID.
+  ldap:
+    description: Anyone in LDAP, by UID.
+  gh:
+    description: GitHub-only accounts such as bots and external collaborators, by numeric GitHub ID.
+  jira:
+    description: Jira projects and components, by project key and component name.
+
+alias_types:
+  github_login:
+    description: A GitHub login. Logins can be renamed and reused, so each alias keeps its history.
+  email:
+    description: An email address.
+  slack_id:
+    description: A Slack member ID.
+
+datasets:
+  core:
+    description: Organizations, pillars, team groups and teams, their hierarchy and context, and Jira mappings.
+  people:
+    description: People, bots and external collaborators, with their memberships and roles.
+  components:
+    description: Components, their ownership and their links to other components.

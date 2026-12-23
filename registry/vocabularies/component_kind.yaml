@@ -1,0 +1,16 @@
+component_kind:
+  summary: What kind of component an entry describes.
+  description: >
+    The component type from the component stanza. The first four codes match orglib's
+    AllowedConfigTypeComponents, and cloud_service is the cloud service type documented in the
+    index contract.
+  owner: cyborg
+  stability: experimental
+  since: 0.1.0
+  extensible: true
+  codes:
+    api: An API.
+    cloud_service: A cloud service, whose owners are found by its service-name account tag.
+    product: A product.
+    system: A system or software component.
+    website: A website.

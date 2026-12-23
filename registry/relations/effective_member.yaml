@@ -1,0 +1,15 @@
+effective_member:
+  summary: A principal who belongs to an entity through its People stanza or a role.
+  description: >
+    The union of people_member and role_holder, one result per principal. Readers derive it from
+    those assignments.
+  from: [org, pillar, team_group, team]
+  to: [employee, bot, external]
+  inverse: effective_member_of
+  multiplicity: many
+  derivation:
+    union: [people_member, role_holder]
+  privacy: personal
+  owner: cyborg
+  stability: experimental
+  since: 0.1.0

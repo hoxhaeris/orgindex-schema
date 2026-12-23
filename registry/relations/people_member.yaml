@@ -1,0 +1,15 @@
+people_member:
+  summary: A principal listed in an entity's People stanza.
+  description: >
+    The result of the People stanza: direct IDs and selects, minus the exclusion. A role never adds
+    someone here. Bots and external collaborators appear through references to their identity
+    files.
+  from: [org, pillar, team_group, team]
+  to: [employee, bot, external]
+  inverse: people_member_of
+  multiplicity: many
+  privacy: personal
+  dataset: people
+  owner: cyborg
+  stability: experimental
+  since: 0.1.0

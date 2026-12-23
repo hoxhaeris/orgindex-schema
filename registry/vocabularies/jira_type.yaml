@@ -1,0 +1,12 @@
+jira_type:
+  summary: What a team uses a Jira project or component for.
+  description: >
+    The purpose of a Jira mapping. A team can map the same Jira project or component for several
+    purposes.
+  owner: cyborg
+  stability: experimental
+  since: 0.1.0
+  extensible: true
+  codes:
+    bugs: Where bugs for the team's work are filed.
+    main: The team's main Jira project or component.

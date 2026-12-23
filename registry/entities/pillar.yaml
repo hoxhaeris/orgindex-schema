@@ -1,0 +1,17 @@
+pillar:
+  summary: A pillar, a large area within an organization.
+  description: >
+    A pillar names an organization as its parent, and team groups or teams sit below it.
+  owner: cyborg
+  stability: experimental
+  since: 0.1.0
+  privacy: organizational
+  namespace: id
+  names_unique: true
+  dataset: core
+  attributes:
+    name: {type: string, summary: The display name. Names are unique within the type., filterable: true, orderable: true}
+    description: {type: text, optional: true, summary: What the entity does.}
+    resolved_context:
+      type: "list[record:context_item]"
+      summary: Every context document that applies, from the root down, with superseded types removed.

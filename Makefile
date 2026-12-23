@@ -1,4 +1,4 @@
-.PHONY: schema schema-check compat-check baseline test lint format format-check typecheck all
+.PHONY: schema schema-check registry registry-check compat-check baseline test lint format format-check typecheck all
 
 SCHEMA ?= index.schema.json
 # RUN wraps every command; PYTHON is the interpreter. Defaults run through uv for
@@ -16,6 +16,13 @@ schema-check:
 	$(RUN) $(PYTHON) -m orgindex_schema > .schema.generated.json
 	diff -u $(SCHEMA) .schema.generated.json && echo "index.schema.json is up to date" || (echo "index.schema.json is STALE: run 'make schema'"; rm -f .schema.generated.json; exit 1)
 	@rm -f .schema.generated.json
+
+# Compile the YAML registry into the descriptor every publication carries (OCPCRT-1031).
+registry:
+	$(RUN) $(PYTHON) -m scripts.registry
+
+registry-check:
+	$(RUN) $(PYTHON) -m scripts.registry --check
 
 # Breaking-change gate: classify the current schema against the last released
 # baseline and fail unless SCHEMA_VERSION was bumped to match (see COMPATIBILITY.md).
@@ -46,4 +53,4 @@ format-check:
 typecheck:
 	$(RUN) $(PYTHON) -m mypy
 
-all: lint format-check typecheck test schema-check compat-check
+all: lint format-check typecheck test schema-check registry-check compat-check

@@ -1,0 +1,19 @@
+role_holder:
+  summary: A person who holds a declared role on an entity.
+  description: >
+    One assignment per entity, person and role type. A person who holds two roles on the same
+    entity has two assignments. The same role declared twice is one assignment that keeps every
+    description and source. The People exclusion does not remove a role.
+  from: [org, pillar, team_group, team]
+  to: [employee]
+  inverse: holds_role_on
+  multiplicity: many
+  instance_key: [role]
+  attributes:
+    role: {type: "code:role_type", summary: The role held., filterable: true}
+    descriptions: {type: "list[text]", optional: true, summary: The descriptions of every declaration of this role.}
+  privacy: personal
+  dataset: people
+  owner: cyborg
+  stability: experimental
+  since: 0.1.0

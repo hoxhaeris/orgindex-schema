@@ -60,18 +60,19 @@ packages = ["src/orgindex_schema"]
 
 [tool.hatch.build.targets.sdist]
 # Ship the sources needed to rebuild and verify the contract, nothing else.
-include = ["src", "tests", "scripts", "cookbook", "schema", "index.schema.json", "Makefile", "COMPATIBILITY.md"]
+include = ["src", "tests", "scripts", "cookbook", "registry", "schema", "index.schema.json", "Makefile", "COMPATIBILITY.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q --strict-markers --strict-config"
 # Repo root on the path so tests can import the `scripts` tooling package.
-pythonpath = ["."]
+pythonpath = [".", "src"]
 
 [tool.mypy]
 python_version = "3.11"
 strict = true
-packages = ["orgindex_schema", "scripts"]
+packages = ["orgindex_schema", "scripts", "orgdata_contract"]
+mypy_path = "src"
 
 [tool.ruff]
 line-length = 120

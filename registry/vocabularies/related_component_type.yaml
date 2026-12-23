@@ -1,0 +1,13 @@
+related_component_type:
+  summary: How one component relates to another.
+  description: >
+    The type of a link between two components. A link never confers ownership. The codes match
+    orglib's AllowedRelatedComponentTypes.
+  owner: cyborg
+  stability: experimental
+  since: 0.1.0
+  extensible: true
+  codes:
+    bugs: The other component is where bugs for this one are filed.
+    consumer: This component consumes the other one.
+    input: This component takes input from the other one.

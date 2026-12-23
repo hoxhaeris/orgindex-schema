@@ -1,0 +1,14 @@
+owns:
+  summary: A component an organizational unit owns.
+  description: >
+    Declared through the unit's component roles. A component can have several owners or none, and
+    a link between components never confers ownership.
+  from: [org, pillar, team_group, team]
+  to: [component]
+  inverse: owned_by
+  multiplicity: many
+  privacy: organizational
+  dataset: components
+  owner: cyborg
+  stability: experimental
+  since: 0.1.0

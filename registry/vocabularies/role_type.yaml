@@ -1,0 +1,24 @@
+role_type:
+  summary: A role a person holds on a team, team group, pillar or organization.
+  description: >
+    The role named in a role declaration. One person can hold several roles on the same entity.
+    The codes match orglib's AllowedRoleTypes.
+  owner: cyborg
+  stability: experimental
+  since: 0.1.0
+  extensible: true
+  codes:
+    advisory: Advises the entity without being part of its delivery.
+    architect: Architect for the entity.
+    docs_content_strategist: Documentation content strategist for the entity.
+    docs_program_manager: Documentation program manager for the entity.
+    docs_writers: Technical writer for the entity.
+    engineering: Engineer on the entity. People without another role count as engineering.
+    manager: People manager of the entity.
+    product_experience: Product experience contact for the entity.
+    product_manager: Product manager for the entity.
+    program_manager: Program manager for the entity.
+    qe: Quality engineer on the entity.
+    quality_staff_engineer: Staff engineer for quality on the entity.
+    staff_engineer: Staff engineer for the entity.
+    team_lead: Technical lead of the entity.

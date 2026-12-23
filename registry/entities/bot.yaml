@@ -1,0 +1,15 @@
+bot:
+  summary: An automation account on GitHub.
+  description: >
+    A GitHub account that acts for a system rather than a person, keyed by numeric GitHub ID. Its
+    login is an alias with history, because logins can be renamed and reused.
+  owner: cyborg
+  stability: experimental
+  since: 0.1.0
+  privacy: organizational
+  namespace: gh
+  names_unique: false
+  dataset: people
+  aliases: [github_login]
+  attributes:
+    display_name: {type: string, summary: "The name shown for the account, usually its login.", filterable: true}

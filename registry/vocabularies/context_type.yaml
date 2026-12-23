@@ -1,0 +1,73 @@
+context_type:
+  summary: What a context document is about.
+  description: Classifies the authoritative documents a team, group or component points to. A document
+    can carry several types. The codes match orglib's ContextType.
+  owner: cyborg
+  stability: experimental
+  since: 0.1.0
+  extensible: true
+  codes:
+    team_overview: 'Overview of a team, group, pillar, area, or org: purpose, scope, how it fits within
+      the larger organization, what it is trying to achieve.'
+    team_principles: Guiding principles that inform decisions and behavior. Not just rules, but the why
+      behind them and what they optimize for.
+    operating_model: 'How work gets done at this level: methodology, cadence, rituals, how information
+      flows, how decisions cascade.'
+    key_contacts: Roles, areas of responsibility, and the people filling them. Includes how to reach them
+      and when to engage them.
+    dependency_map: 'Cross-team dependencies: which teams this team depends on and which depend on it,
+      the nature of each relationship, and how teams stay in sync.'
+    work_tracking_process: How work is tracked, categorized, and managed in the system of record. Includes
+      issue type conventions, field requirements, and workflow expectations.
+    work_intake_process: 'How work enters the system: defined intake channels, triage processes, and routing
+      rules for new requests.'
+    work_backlog_process: 'How the backlog is maintained: refinement cadence, prioritization approach,
+      acceptance criteria standards, and sizing conventions.'
+    development_standards: Org-wide or team-level coding standards, conventions, and practices. Includes
+      the standard itself, its scope, rationale, and how compliance is verified.
+    code_review_standards: 'Standards for code review: turnaround SLAs, required reviewer counts, style
+      guide references, and approval criteria.'
+    testing_standards: 'Testing philosophy, expectations, and practices: what types of testing are required,
+      coverage expectations, where tests live, and test framework choices.'
+    ci_cd_configuration: CI/CD pipeline configuration, required checks, merge criteria, test suite expectations,
+      and deployment processes.
+    architecture_principles: 'Architectural guidelines and constraints: design philosophies, technology
+      choices, performance requirements, and the rationale behind them.'
+    architecture_review_process: How architectural changes are proposed, reviewed, approved, and recorded.
+      Includes when an ADR or enhancement proposal is required and who reviews them.
+    security_guidelines: 'Security requirements and compliance standards: FIPS, FedRAMP, vulnerability
+      management, security review processes, and how to handle security-sensitive changes.'
+    backport_process: How changes are backported between branches, including upstream-to-downstream and
+      across release branches. Covers branch rules, approval requirements, and tooling.
+    release_framework: 'How releases are planned, approved, built, and shipped. The overall model: release
+      cadence, approval gates, rollback procedures, and readiness criteria.'
+    release_checklist: Step-by-step checklist for release day activities. The tactical 'do these things
+      in this order' artifact.
+    escalation_paths: How to get help when something is blocked, broken, or needs a decision from outside
+      the team. Defines who to contact for what kind of problem, through which channels.
+    problem_response_procedures: How problems are detected, classified, responded to, and resolved. Severity
+      definitions, on-call rotations, communication protocols, and post-resolution review.
+    communication_workflows: How to navigate the professional landscape when you have a problem, question,
+      or risk. Covers escalating blockers, requesting decisions, surfacing risks, and running effective
+      meetings.
+    professional_effectiveness: Foundational references and tools for models, frameworks, and skills that
+      make people more effective. Concepts like Professional Boundaries, Ladder of Leadership, Speech
+      Acts.
+    architecture_diagram: 'Visual representation of system architecture: high-level system context, component
+      interaction, data flow, deployment topology.'
+    architectural_proposals: Proposals and decision records for significant architectural changes. Includes
+      ADRs, enhancement proposals, and any format used to record technical decisions.
+    upstream_context: 'How a team or component participates in upstream communities: key people, contribution
+      patterns, PR processes, mailing lists, and key relationships.'
+    upstream_sig: Link to an upstream Special Interest Group (SIG) that a team participates in. Includes
+      the SIG's scope, the team's role, and relevant community links.
+    registered_ai_agents: 'AI agents available at this level of the org: what they do, how to invoke them,
+      and what context they need.'
+    registered_ai_skills: 'Specific capabilities or actions an agent can perform: discrete units of work
+      like generating a refinement agenda or summarizing a PR.'
+    registered_ai_plugins: Extensions that connect AI tooling to external systems. Wraps a system's API
+      into a form agents can use.
+    team_onboarding: Documentation for onboarding new team members. Environment setup, access provisioning,
+      key contacts, ramp-up expectations.
+    systems_onboarding: How to get access to and set up the systems, tools, and environments needed to
+      do work. System access, tool configuration, and environment setup.

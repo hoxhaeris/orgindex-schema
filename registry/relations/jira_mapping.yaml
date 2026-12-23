@@ -1,0 +1,16 @@
+jira_mapping:
+  summary: A Jira project or component an organizational unit uses.
+  description: >
+    A mapping to a whole Jira project or to one of its components, with the purposes the unit uses
+    it for, such as its main project or where bugs are filed.
+  from: [org, pillar, team_group, team]
+  to: [jira_project, jira_component]
+  inverse: mapped_by
+  multiplicity: many
+  attributes:
+    types: {type: "list[code:jira_type]", summary: What the unit uses the Jira project or component for., filterable: true}
+  privacy: organizational
+  dataset: core
+  owner: cyborg
+  stability: experimental
+  since: 0.1.0

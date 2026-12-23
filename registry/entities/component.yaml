@@ -1,0 +1,16 @@
+component:
+  summary: A component, such as a system, API, product, website or cloud service.
+  description: >
+    A self-contained unit that teams own and that links to other components. Ownership comes from
+    the owns relation, never from a link between components.
+  owner: cyborg
+  stability: experimental
+  since: 0.1.0
+  privacy: organizational
+  namespace: id
+  names_unique: true
+  dataset: components
+  attributes:
+    name: {type: string, summary: The component name. Names are unique among components., filterable: true, orderable: true}
+    description: {type: text, optional: true, summary: What the component does.}
+    kind: {type: "code:component_kind", summary: What kind of component it is., filterable: true}

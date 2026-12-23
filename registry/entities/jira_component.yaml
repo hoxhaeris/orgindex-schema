@@ -1,0 +1,15 @@
+jira_component:
+  summary: A component within a Jira project.
+  description: >
+    A Jira component that teams map to, keyed by its project key and component name, for example
+    jira:WIDGET/API.
+  owner: cyborg
+  stability: experimental
+  since: 0.1.0
+  privacy: organizational
+  namespace: jira
+  names_unique: true
+  dataset: core
+  attributes:
+    project_key: {type: string, summary: The key of the Jira project the component belongs to., filterable: true}
+    name: {type: string, summary: The Jira component name., filterable: true, orderable: true}

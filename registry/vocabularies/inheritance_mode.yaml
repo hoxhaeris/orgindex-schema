@@ -5,7 +5,7 @@ inheritance_mode:
     overlapping context types from inherited documents, which keep their other types.
   owner: cyborg
   stability: experimental
-  since: 0.1.0
+  since: 0.2.0
   extensible: false
   codes:
     additive: Joins the inherited documents.

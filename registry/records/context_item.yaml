@@ -5,7 +5,7 @@ context_item:
     context holds its ancestors' documents and its own, with superseded types removed.
   owner: cyborg
   stability: experimental
-  since: 0.1.0
+  since: 0.2.0
   fields:
     name: {type: string, summary: Human-readable name of the document.}
     types: {type: "list[code:context_type]", summary: What the document is about.}

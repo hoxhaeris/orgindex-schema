@@ -1,5 +1,5 @@
 {
-  "registry_version": "0.1.0",
+  "registry_version": "0.2.0",
   "primitive_version": 1,
   "privacy_classes": {
     "confidential": {
@@ -72,7 +72,7 @@
       "description": "The component type from the component stanza. The first four codes match orglib's AllowedConfigTypeComponents, and cloud_service is the cloud service type documented in the index contract.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "extensible": true,
       "codes": {
@@ -88,7 +88,7 @@
       "description": "Classifies the authoritative documents a team, group or component points to. A document can carry several types. The codes match orglib's ContextType.",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "extensible": true,
       "codes": {
@@ -130,7 +130,7 @@
       "description": "An additive document joins the inherited ones. A superseding document removes only the overlapping context types from inherited documents, which keep their other types.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "extensible": false,
       "codes": {
@@ -143,7 +143,7 @@
       "description": "The purpose of a Jira mapping. A team can map the same Jira project or component for several purposes.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "extensible": true,
       "codes": {
@@ -156,7 +156,7 @@
       "description": "The type of a link between two components. A link never confers ownership. The codes match orglib's AllowedRelatedComponentTypes.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "extensible": true,
       "codes": {
@@ -170,7 +170,7 @@
       "description": "The role named in a role declaration. One person can hold several roles on the same entity. The codes match orglib's AllowedRoleTypes.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "extensible": true,
       "codes": {
@@ -197,7 +197,7 @@
       "description": "An item of resolved context. Context resolves from the root down, so an entity's resolved context holds its ancestors' documents and its own, with superseded types removed.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "fields": {
         "description": {
@@ -292,7 +292,7 @@
       "description": "A GitHub account that acts for a system rather than a person, keyed by numeric GitHub ID. Its login is an alias with history, because logins can be renamed and reused.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "privacy": "organizational",
       "variants": [
@@ -325,7 +325,7 @@
       "description": "A self-contained unit that teams own and that links to other components. Ownership comes from the owns relation, never from a link between components.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "privacy": "organizational",
       "variants": [
@@ -379,7 +379,7 @@
       "description": "Anyone with an LDAP entry, keyed by UID, whatever their employment type. Display names are not unique, so a name lookup returns a list. GitHub logins, emails and Slack IDs are aliases with history.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "privacy": "personal",
       "variants": [
@@ -423,7 +423,7 @@
       "description": "A person outside the company who collaborates through GitHub, keyed by numeric GitHub ID. Their login is an alias with history, because logins can be renamed and reused.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "privacy": "personal",
       "variants": [
@@ -455,7 +455,7 @@
       "description": "A Jira component that teams map to, keyed by its project key and component name, for example jira:WIDGET/API. Component names repeat across projects, so only the ID is unique.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "privacy": "organizational",
       "variants": [
@@ -498,7 +498,7 @@
       "description": "A Jira project that teams map to, keyed by its project key, for example jira:WIDGET.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "privacy": "organizational",
       "variants": [
@@ -529,7 +529,7 @@
       "description": "Organizations have no parent. Pillars, team groups and teams sit below them through parent links.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "privacy": "organizational",
       "variants": [
@@ -583,7 +583,7 @@
       "description": "A pillar names an organization as its parent, and team groups or teams sit below it.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "privacy": "organizational",
       "variants": [
@@ -637,7 +637,7 @@
       "description": "A team names a team group, a pillar or an organization as its parent. Its members come from its People stanza and its role declarations.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "privacy": "organizational",
       "variants": [
@@ -691,7 +691,7 @@
       "description": "A team group names a pillar or an organization as its parent, and teams sit below it.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "privacy": "organizational",
       "variants": [
@@ -747,7 +747,7 @@
       "description": "The transitive closure of parent. The inverse, descendant, lists every entity below an organizational unit. Readers derive it from the parent assignments.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "privacy": "organizational",
       "variants": [
@@ -780,7 +780,7 @@
       "description": "The union of people_member and role_holder, one result per principal. Readers derive it from those assignments.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "privacy": "personal",
       "variants": [
@@ -816,7 +816,7 @@
       "description": "A mapping to a whole Jira project or to one of its components, with the purposes the unit uses it for, such as its main project or where bugs are filed.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "privacy": "organizational",
       "variants": [
@@ -859,7 +859,7 @@
       "description": "Declared through the unit's component roles. A component can have several owners or none, and a link between components never confers ownership.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "privacy": "organizational",
       "variants": [
@@ -888,7 +888,7 @@
       "description": "A team, team group or pillar names one parent. Organizations are roots and have none. The inverse lists the entities directly below.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "privacy": "organizational",
       "variants": [
@@ -918,7 +918,7 @@
       "description": "The result of the People stanza: direct IDs and selects, minus the exclusion. A role never adds someone here. Bots and external collaborators appear through references to their identity files.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "privacy": "personal",
       "variants": [
@@ -948,7 +948,7 @@
       "description": "A typed link between two components, such as an input or a bugs component. A link confers no ownership of either component.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "privacy": "organizational",
       "variants": [
@@ -987,7 +987,7 @@
       "description": "One assignment per entity, person and role type. A person who holds two roles on the same entity has two assignments. The same role declared twice is one assignment that keeps every description and source. The People exclusion does not remove a role.\n",
       "owner": "cyborg",
       "stability": "experimental",
-      "since": "0.1.0",
+      "since": "0.2.0",
       "deprecated": null,
       "privacy": "personal",
       "variants": [

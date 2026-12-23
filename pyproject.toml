@@ -3,11 +3,11 @@ requires = ["hatchling>=1.27", "hatch-vcs>=0.4"]
 build-backend = "hatchling.build"
 
 [project]
-name = "orgindex-schema"
+name = "orgdata-contract"
 # Version is derived from the git tag by hatch-vcs (see [tool.hatch.version]).
-# The package MAJOR tracks SCHEMA_VERSION's major; see COMPATIBILITY.md.
+# The package shares its compatibility prefix with the registry version; see COMPATIBILITY.md.
 dynamic = ["version"]
-description = "Canonical, versioned pydantic schema for the organizational data comprehensive index (the on-disk contract between the cyborg producer and cyborg-data consumers). Primarily for internal Red Hat / openshift-eng use."
+description = "The organizational data contract: the registry descriptor every publication carries, and the 0.x index models re-exported from orgindex-schema. Primarily for internal Red Hat / openshift-eng use."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
@@ -17,7 +17,7 @@ authors = [
     { name = "Eris Hoxha", email = "ehoxha@redhat.com" },
 ]
 maintainers = [{ name = "Eris Hoxha", email = "ehoxha@redhat.com" }]
-keywords = ["organizational-data", "index", "schema", "contract"]
+keywords = ["organizational-data", "registry", "schema", "contract"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -28,7 +28,11 @@ classifiers = [
     "Typing :: Typed",
 ]
 
-dependencies = ["pydantic>=2.7"]
+dependencies = [
+    "pydantic>=2.7",
+    # The legacy module re-exports the 0.x index models, released from the release-0.1 branch.
+    "orgindex-schema>=0.1.0,<0.2",
+]
 
 [project.optional-dependencies]
 dev = [
@@ -57,11 +61,11 @@ source = "vcs"
 fallback_version = "0.0.0"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/orgindex_schema"]
+packages = ["src/orgdata_contract"]
 
 [tool.hatch.build.targets.sdist]
 # Ship the sources needed to rebuild and verify the contract, nothing else.
-include = ["src", "tests", "scripts", "cookbook", "registry", "schema", "index.schema.json", "Makefile", "COMPATIBILITY.md"]
+include = ["src", "tests", "scripts", "cookbook", "registry", "Makefile", "COMPATIBILITY.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -72,7 +76,7 @@ pythonpath = [".", "src"]
 [tool.mypy]
 python_version = "3.11"
 strict = true
-packages = ["orgindex_schema", "scripts", "orgdata_contract"]
+packages = ["orgdata_contract", "scripts"]
 mypy_path = "src"
 
 [tool.ruff]

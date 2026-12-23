@@ -90,5 +90,5 @@ jobs:
       # Compares the working tree's public API against the latest git tag.
       # Surfaces breakages as annotations without failing the build (0.x); drop
       # continue-on-error to make this a required gate at 1.0.0.
-      - run: uvx griffe@2.3.2 check -s src -f github orgindex_schema
+      - run: uvx griffe@2.3.2 check -s src -f github orgdata_contract
         continue-on-error: true

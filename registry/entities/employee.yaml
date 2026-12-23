@@ -6,7 +6,7 @@ employee:
     with history.
   owner: cyborg
   stability: experimental
-  since: 0.1.0
+  since: 0.2.0
   privacy: personal
   namespace: ldap
   names_unique: false

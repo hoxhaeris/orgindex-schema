@@ -5,7 +5,7 @@ related_component_type:
     orglib's AllowedRelatedComponentTypes.
   owner: cyborg
   stability: experimental
-  since: 0.1.0
+  since: 0.2.0
   extensible: true
   codes:
     bugs: The other component is where bugs for this one are filed.

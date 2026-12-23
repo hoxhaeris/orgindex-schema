@@ -4,7 +4,7 @@ pillar:
     A pillar names an organization as its parent, and team groups or teams sit below it.
   owner: cyborg
   stability: experimental
-  since: 0.1.0
+  since: 0.2.0
   privacy: organizational
   namespace: id
   names_unique: true

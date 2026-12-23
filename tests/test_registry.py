@@ -129,7 +129,7 @@ MISTAKES = [
         id="inverse",
     ),
     pytest.param(
-        "relations/parent.yaml", "since: 0.1.0", "since: 9.0.0", "newer than the registry version", id="since"
+        "relations/parent.yaml", "since: 0.2.0", "since: 9.0.0", "newer than the registry version", id="since"
     ),
     pytest.param("entities/team.yaml", "team:\n", "squad:\n", "holds one element named after the file", id="file-name"),
     pytest.param(

@@ -1,0 +1,58 @@
+{
+  "publication_id": "shared-org-move",
+  "created_at": "2026-09-30T12:00:00Z",
+  "variant": "pii_free",
+  "registry_version": "0.2.0",
+  "primitive_version": 1,
+  "producer_version": "fixture",
+  "digest_rules": 1,
+  "publication_digest": "f2e622b1cffab871d50017225021f00f5cb30a62dcc77c7de52f475dfe20730f",
+  "descriptor": {
+    "path": "descriptor.json",
+    "sha256": "69cfccd08bde66a4f16c4fa2e00ba588ed4756e29f7a497728f8e3fbb50fd243",
+    "size": 36014
+  },
+  "sources": [
+    {
+      "source": "git",
+      "observed_at": "2026-09-30T12:00:00Z",
+      "revision": "move",
+      "complete": true
+    },
+    {
+      "source": "ldap",
+      "observed_at": "2026-09-30T12:00:00Z",
+      "revision": null,
+      "complete": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "components.jsonl",
+      "sha256": "a8525eb2a631704d3e3604d0772970355a8c2760f4a032b94f58241c1770178c",
+      "size": 1033,
+      "dataset": "components",
+      "encoding": "jsonl",
+      "records": 7,
+      "semantic_digest": "91ad3ec609ff39ab2a61b208a8703ef642ae441bd995c792c10849778f45e147"
+    },
+    {
+      "path": "core.jsonl",
+      "sha256": "0f96990a65139323468cf8d1a8baa081ddf9933d9e287cbe7b366e75fa25cf30",
+      "size": 4090,
+      "dataset": "core",
+      "encoding": "jsonl",
+      "records": 16,
+      "semantic_digest": "b7929b8e4eb6a2baf400b58a02c68f075a43cfbe39f7650b356b848a8d160bf5"
+    },
+    {
+      "path": "people.jsonl",
+      "sha256": "a9cfa7493b6a331e8d2c65793a8c8eefc246b70c85403bb5e45e1287a32bf2bb",
+      "size": 480,
+      "dataset": "people",
+      "encoding": "jsonl",
+      "records": 1,
+      "semantic_digest": "1e707616102d3a08b5e31d3ed7f43d5723ca4e9acff98971ad4df3cbfee9b699"
+    }
+  ]
+}

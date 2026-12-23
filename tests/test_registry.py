@@ -5,9 +5,9 @@ import shutil
 from pathlib import Path
 
 import pytest
-from scripts.cookbook import load_entries
 from scripts.registry import REGISTRY_DIR, RegistryError, compile_registry
 
+from orgdata_contract.cookbook import load_entries
 from orgdata_contract.descriptor import DESCRIPTOR_FILE, TypeKind, ValueType, load_descriptor, parse_type
 
 DESCRIPTOR = compile_registry()

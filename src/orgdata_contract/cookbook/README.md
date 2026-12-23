@@ -14,6 +14,21 @@ The entries are drafts, written ahead of the reader and the GraphQL service as t
 
 When the reader and the GraphQL service can load the fixture, CI will run both forms and compare them with the answers, and an entry moves from `draft` to `verified`. The GraphQL field names and the Python `view` methods in the drafts are proposals for OCPCRT-1027 and OCPCRT-1032. Running the entries will settle them.
 
+## Running the cookbook
+
+`orgdata_contract.cookbook` loads and runs the entries, so every implementation answers the same questions the same way. It needs the `cookbook` extra.
+
+- `load_entries()` and `load_fixture()` return the typed entries and the fixture.
+- `publication_dir(publication, revision, variant)` locates the fixture publication of a revision.
+- `run_python(entry.python, view, answer.evaluation_time)` runs a snippet with `view` bound and returns the value of its last expression. An error with a `code` attribute becomes a `SnippetError`, which `compare_error` matches against error answers.
+- `select(result, path)` follows a select path, and `compare(answer, selected)` returns `None` on a match, or what differs.
+
+Rows compare only the keys the expected row names, so an answer states what the question is about and nothing more.
+
+## Fixture publications
+
+`publications/` holds what the producer writes for each revision of the shared fixture: one directory per publication and variant, as each audience's bucket receives it, with `manifest.json`, `descriptor.json` and one JSON Lines file per dataset. The cyborg producer regenerates them with `python -m tests.fixtures.shared_org.publish`, and its tests fail when its output drifts from these copies. The coverage publication has no copy yet.
+
 ## Entry format
 
 One YAML file per entry in `entries/`, named after the entry ID.

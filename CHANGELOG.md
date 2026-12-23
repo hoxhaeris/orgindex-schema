@@ -17,6 +17,9 @@ The orgindex-schema changelog continues on the `release-0.1` branch.
   `src/orgdata_contract/descriptor.json` and checked for drift by `make registry-check`.
   It covers the entity types, relations, vocabularies and records the shared
   organizational fixture uses.
-- A cookbook of questions about the organizational data contract (`cookbook/`), each
+- `orgdata_contract.cookbook`, which ships the cookbook with the package: its entries, the fixture
+  publications the producer writes for each revision, and the runner that evaluates Python
+  snippets, select paths and answers. Readers install `orgdata-contract[cookbook]` to run it.
+- A cookbook of questions about the organizational data contract, each
   with a GraphQL query, an equivalent Python snippet and the expected answer on a
   fixture revision. CI checks the draft entries' shape until the reader can run them.

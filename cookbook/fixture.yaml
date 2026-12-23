@@ -1,0 +1,53 @@
+# Fixtures the cookbook answers refer to. Entity and principal keys are the namespaced IDs a
+# publication carries, principal values are display names, and revisions name the fixture states
+# an answer applies to.
+publications:
+  shared-org:
+    source: >
+      The shared organizational fixture of OCPCRT-1005, in openshift-eng/cyborg under
+      org_tools/orglib/tests/fixtures/shared_org. Paths are relative to its config directory.
+    revisions: [a, b, move, owner-change]
+    activations:
+      - {sequence: 41, at: "2026-09-30T12:00:00Z", revision: a}
+      - {sequence: 42, at: "2026-10-02T12:00:00Z", revision: b}
+      - {sequence: 43, at: "2026-10-04T12:00:00Z", revision: a}
+    entities:
+      "id:org-engineering": {type: org, name: Engineering, path: structures/orgs/eng.yaml}
+      "id:org-platform": {type: org, name: Platform, path: structures/orgs/platform.yaml}
+      "id:team-alpha": {type: team, name: Alpha, path: structures/teams/alpha.yaml}
+      "id:team-beta": {type: team, name: Beta, path: structures/teams/beta.yaml}
+      "id:team-gamma": {type: team, name: Gamma, path: structures/teams/gamma.yaml}
+      "id:team-delta": {type: team, name: Delta, path: structures/teams/delta.yaml}
+      "id:team-alpha-watchers": {type: team, name: Alpha Watchers, path: structures/teams/alpha-watchers.yaml}
+      "id:team-eng-everyone": {type: team, name: Engineering Everyone, path: structures/teams/eng-everyone.yaml}
+      "id:component-widget-api": {type: component, name: widget-api, path: software/components/widget-api.yaml}
+      "id:component-widget-ui": {type: component, name: widget-ui, path: software/components/widget-ui.yaml}
+      "id:component-legacy-batch": {type: component, name: legacy-batch, path: software/components/legacy-batch.yaml}
+      "jira:WIDGET": {type: jira_project, name: WIDGET}
+      "jira:WIDGET/API": {type: jira_component, name: WIDGET/API}
+    principals:
+      "ldap:alice": Alice
+      "ldap:bob": Bob
+      "ldap:carol": Carol
+      "ldap:dave": Dave
+      "ldap:erin": Erin
+      "ldap:frank": Frank
+      "ldap:jsmith": Jsmith
+      "gh:9001": ci-bot-gh
+      "gh:9002": kim-ext
+      "gh:9003": jsmith
+
+  coverage:
+    source: >
+      The ownership coverage fixture of OCPCRT-971 (tests/data/coverage_index.json), plus an
+      Ingress PM entry that also covers Gateway API with no end date. The extra entry gives two
+      results before midnight on 30 June 2026 and three after, so paging can cross midnight.
+    revisions: [current]
+    entities:
+      "id:team-product-management": {type: team, name: Product Management}
+      "id:team-networking-pm": {type: team, name: Networking PM}
+      "id:team-ingress-pm": {type: team, name: Ingress PM}
+    principals:
+      "ldap:example-owner": example-owner
+      "ldap:example-backup": example-backup
+      "ldap:example-ingress": example-ingress

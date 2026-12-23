@@ -1,0 +1,26 @@
+id: component-inputs
+question: Which components does widget-ui take input from?
+status: draft
+publication: shared-org
+graphql:
+  query: |
+    query ComponentInputs($component: ID!) {
+      org {
+        component(id: $component) {
+          relatedComponents(filter: {types: {contains: "input"}}, first: 50) {
+            edges { types node { id } }
+          }
+        }
+      }
+    }
+  variables:
+    component: "id:component-widget-ui"
+  select: org.component.relatedComponents.edges[].node.id
+python:
+  code: |
+    view.related("id:component-widget-ui", "related_component", where={"types": "input"})
+  select: "[].id"
+answers:
+  - revision: a
+    ids: ["id:component-widget-api"]
+why: widget-ui declares an input link to widget-api.

@@ -1,0 +1,28 @@
+id: unowned-component
+question: Which teams own the component legacy-batch?
+status: draft
+publication: shared-org
+graphql:
+  query: |
+    query ComponentOwners($component: ID!) {
+      org {
+        component(id: $component) {
+          ownedBy(first: 50) {
+            edges { node { id } }
+          }
+        }
+      }
+    }
+  variables:
+    component: "id:component-legacy-batch"
+  select: org.component.ownedBy.edges[].node.id
+python:
+  code: |
+    view.related("id:component-legacy-batch", "owns", direction="in")
+  select: "[].id"
+answers:
+  - revision: a
+    ids: []
+why: >
+  No team declares ownership of legacy-batch, so the answer is a confirmed empty list. Missing
+  coverage would return an error instead of an empty list.

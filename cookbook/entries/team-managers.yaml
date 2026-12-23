@@ -1,0 +1,31 @@
+id: team-managers
+question: Who manages team Alpha?
+status: draft
+publication: shared-org
+mcp_tool: team_managers
+graphql:
+  query: |
+    query TeamManagers($team: ID!) {
+      org {
+        team(id: $team) {
+          roleHolders(filter: {role: {eq: "manager"}}, first: 50) {
+            edges { role descriptions node { id displayName } }
+          }
+        }
+      }
+    }
+  variables:
+    team: "id:team-alpha"
+  select: org.team.roleHolders.edges[].node.id
+python:
+  code: |
+    view.related("id:team-alpha", "role_holder", where={"role": "manager"})
+  select: "[].id"
+answers:
+  - revision: a
+    ids: []
+  - revision: b
+    ids: ["ldap:bob"]
+why: >
+  Bob holds Alpha's manager role in revision B only. This is the role holder example from the
+  revision 5 design note, run against the fixture.

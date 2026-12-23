@@ -31,7 +31,15 @@ classifiers = [
 dependencies = ["pydantic>=2.7"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0,<9", "mypy>=1.13,<2.0", "ruff>=0.6,<0.9"]
+dev = [
+    "pytest>=8.0,<9",
+    "mypy>=1.13,<2.0",
+    "ruff>=0.6,<0.9",
+    # Cookbook checks: parse the YAML entries and their GraphQL queries.
+    "pyyaml>=6.0,<7",
+    "types-PyYAML>=6.0",
+    "graphql-core>=3.2,<4",
+]
 
 [project.urls]
 Homepage = "https://github.com/openshift-eng/orgindex-schema"
@@ -52,7 +60,7 @@ packages = ["src/orgindex_schema"]
 
 [tool.hatch.build.targets.sdist]
 # Ship the sources needed to rebuild and verify the contract, nothing else.
-include = ["src", "tests", "scripts", "schema", "index.schema.json", "Makefile", "COMPATIBILITY.md"]
+include = ["src", "tests", "scripts", "cookbook", "schema", "index.schema.json", "Makefile", "COMPATIBILITY.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

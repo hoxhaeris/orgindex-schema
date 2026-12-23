@@ -11,6 +11,10 @@ contract note the `SCHEMA_VERSION` transition and, for a major, link a migration
 ## [Unreleased]
 
 ### Added
+- A cookbook of questions about the organizational data contract (`cookbook/`), each
+  with a GraphQL query, an equivalent Python snippet and the expected answer on a
+  fixture revision. CI checks the draft entries' shape until the reader can run them.
+  The package and the JSON shape are unchanged.
 - Documented `cloud_service` components and how to find owners by the
   `service-name` account tag. The JSON shape is unchanged
   (`SCHEMA_VERSION` 0.1.0 → 0.1.1).

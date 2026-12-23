@@ -1,0 +1,31 @@
+id: team-effective-members
+question: Who are team Alpha's effective members?
+status: draft
+publication: shared-org
+mcp_tool: team_members
+graphql:
+  query: |
+    query TeamMembers($team: ID!) {
+      org {
+        team(id: $team) {
+          effectiveMembers(first: 50) {
+            edges { node { id } }
+          }
+        }
+      }
+    }
+  variables:
+    team: "id:team-alpha"
+  select: org.team.effectiveMembers.edges[].node.id
+python:
+  code: |
+    view.related("id:team-alpha", "effective_member")
+  select: "[].id"
+answers:
+  - revision: a
+    ids: ["ldap:alice"]
+  - revision: b
+    ids: ["ldap:alice", "ldap:bob"]
+why: >
+  Effective membership is the People stanza plus every role holder, so Bob joins Alpha in
+  revision B through his manager role.

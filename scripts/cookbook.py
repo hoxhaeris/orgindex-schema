@@ -23,6 +23,7 @@ from orgdata_contract.cookbook import (
     load_entries,
     load_fixture,
 )
+from orgdata_contract.descriptor import load_descriptor
 
 __all__ = ["Answer", "Entry", "entry_problems", "load_entries", "load_fixture", "referenced_ids"]
 
@@ -31,6 +32,7 @@ TOOL_NAME = re.compile(r"^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$")
 # Dotted field names, where [] flattens a list, for example org.team.roleHolders.edges[].node.id
 SELECT_PATH = re.compile(r"^(?:\[\]|[A-Za-z_]\w*(?:\[\])?)(?:\.[A-Za-z_]\w*(?:\[\])?)*$")
 NAMESPACED_ID = re.compile(r"\b(?:id|ldap|gh|jira):[A-Za-z0-9][\w./-]*")
+VARIANTS = frozenset(load_descriptor().variants)
 
 
 def referenced_ids(entry: Entry) -> frozenset[str]:
@@ -62,9 +64,11 @@ def entry_problems(entry: Entry, fixture: Fixture) -> list[str]:
     for answer in entry.answers:
         if answer.revision not in publication.revisions:
             problems.append(f"answer for unknown revision {answer.revision!r}")
-    occasions = [(answer.revision, answer.evaluated_at) for answer in entry.answers]
+        if answer.variant not in VARIANTS:
+            problems.append(f"answer for unknown variant {answer.variant!r}")
+    occasions = [(answer.revision, answer.variant, answer.evaluated_at) for answer in entry.answers]
     if len(occasions) != len(set(occasions)):
-        problems.append("two answers for the same revision and evaluation date")
+        problems.append("two answers for the same revision, variant and evaluation date")
     return problems
 
 

@@ -48,9 +48,10 @@ def test_select_flattens_lists_and_reads_fields_and_attributes() -> None:
     assert select({"org": {"meta": {"variant": "full"}}}, "org.meta.variant") == "full"
 
 
-def test_ids_compare_as_a_set() -> None:
+def test_ids_compare_as_a_set_of_distinct_ids() -> None:
     answer = Answer(revision="a", ids=frozenset({"ldap:alice", "ldap:bob"}))
-    assert compare(answer, ["ldap:bob", "ldap:alice", "ldap:bob"]) is None
+    assert compare(answer, ["ldap:bob", "ldap:alice"]) is None
+    assert compare(answer, ["ldap:bob", "ldap:alice", "ldap:bob"]) == "ids repeat: ['ldap:bob']"
     assert compare(answer, ["ldap:alice"]) == "ids differ: missing ['ldap:bob'], unexpected []"
 
 
@@ -117,7 +118,8 @@ def test_every_shared_org_revision_has_a_verified_publication(revision: str, var
         content = (directory / entry.path).read_bytes()
         assert (len(content), sha256(content)) == (entry.size, entry.sha256)
     for artifact in manifest.artifacts:
-        lines = (directory / artifact.path).read_text().splitlines()
+        # Records end at LF only. Canonical JSON keeps U+2028 unescaped, which splitlines() would split at.
+        lines = [line.decode() for line in (directory / artifact.path).read_bytes().split(b"\n")[:-1]]
         header = DatasetHeader.model_validate_json(lines[0])
         assert (header.dataset, header.variant, len(lines) - 1) == (artifact.dataset, variant, artifact.records)
         assert sha256("\n".join(lines).encode()) == artifact.semantic_digest

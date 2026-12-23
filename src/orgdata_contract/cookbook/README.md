@@ -42,12 +42,12 @@ One YAML file per entry in `entries/`, named after the entry ID.
 | `mcp_tool` | Optional. The snake_case name of the MCP shortcut tool this entry becomes |
 | `graphql` | `query`, its `variables`, and the `select` path that extracts the answer from `data` |
 | `python` | `code` run with `view` bound to the revision's view, and the `select` path that extracts the answer from its result |
-| `answers` | One per revision, or per revision and `evaluated_at` date when time matters |
+| `answers` | One per revision and variant, or per revision, variant and `evaluated_at` date when time matters. `variant` defaults to `full`. |
 | `why` | Why the answer is what it is, written for a reader with no context |
 
 An answer sets exactly one kind:
 
-- `ids`: namespaced IDs, compared as a set;
+- `ids`: namespaced IDs, compared as a set, where a repeated ID fails the answer;
 - `rows`: an ordered list of mappings;
 - `data`: an exact value;
 - `value`: a single scalar;

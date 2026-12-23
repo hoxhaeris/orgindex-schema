@@ -55,11 +55,21 @@ BROKEN = [
     ),
     pytest.param({"answers": (Answer(revision="z", ids=frozenset()),)}, "unknown revision 'z'", id="revision"),
     pytest.param(
+        {"answers": (Answer(revision="a", variant="secret", ids=frozenset()),)},
+        "unknown variant 'secret'",
+        id="variant",
+    ),
+    pytest.param(
         {"answers": (Answer(revision="a", ids=frozenset()), Answer(revision="a", ids=frozenset()))},
         "two answers for the same revision",
         id="duplicate-answer",
     ),
 ]
+
+
+def test_one_revision_can_have_an_answer_per_variant() -> None:
+    answers = (Answer(revision="a", ids=frozenset()), Answer(revision="a", variant="pii_free", error="REDACTED"))
+    assert entry_problems(VALID.model_copy(update={"answers": answers}), FIXTURE) == []
 
 
 @pytest.mark.parametrize(("changes", "problem"), BROKEN)

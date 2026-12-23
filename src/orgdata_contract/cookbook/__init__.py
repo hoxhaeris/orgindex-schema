@@ -7,7 +7,7 @@ producer all run against the same bytes (OCPCRT-1042).
 
     entry = load_entries()["team-managers"]
     for answer in entry.answers:
-        view = open_view(publication_dir(entry.publication, answer.revision, "full"))
+        view = open_view(publication_dir(entry.publication, answer.revision, answer.variant))
         assert compare(answer, select(run_python(entry.python, view), entry.python.select)) is None
 """
 
@@ -31,6 +31,7 @@ PUBLICATIONS_DIR = COOKBOOK_DIR / "publications"
 # The runner provides an answer's evaluation date under these names.
 EVALUATION_TIME_VARIABLE = "evaluationTime"
 EVALUATION_TIME_NAME = "evaluation_time"
+FULL = "full"
 ANSWER_KINDS = ("ids", "rows", "data", "value", "error")
 FLATTEN = "[]"
 
@@ -56,9 +57,13 @@ class PythonForm(_Model):
 
 
 class Answer(_Model):
-    """The expected result on one revision, at one evaluation date when time matters. Exactly one kind is set."""
+    """The expected result on one revision and variant, at one evaluation date when time matters.
+
+    Exactly one kind is set.
+    """
 
     revision: str
+    variant: str = FULL
     evaluated_at: date | None = None
     ids: frozenset[str] | None = None
     rows: tuple[dict[str, Any], ...] | None = None
@@ -190,7 +195,11 @@ def select(value: object, path: str) -> object:
 def compare(answer: Answer, result: object) -> str | None:
     """None when the selected result matches the answer, otherwise what differs."""
     if answer.ids is not None:
-        actual = frozenset(_sequence(result))
+        items = _sequence(result)
+        actual = frozenset(items)
+        if len(actual) != len(items):
+            duplicated = sorted({str(item) for item in items if items.count(item) > 1})
+            return f"ids repeat: {duplicated}"
         if actual == answer.ids:
             return None
         return f"ids differ: missing {sorted(answer.ids - actual)}, unexpected {sorted(map(str, actual - answer.ids))}"

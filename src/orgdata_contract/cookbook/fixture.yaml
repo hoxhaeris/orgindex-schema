@@ -6,7 +6,7 @@ publications:
     source: >
       The shared organizational fixture of OCPCRT-1005, in openshift-eng/cyborg under
       org_tools/orglib/tests/fixtures/shared_org. Paths are relative to its config directory.
-    revisions: [a, b, move, owner-change]
+    revisions: [a, b, move, owner-change, rename]
     activations:
       - {sequence: 41, at: "2026-09-30T12:00:00Z", revision: a}
       - {sequence: 42, at: "2026-10-02T12:00:00Z", revision: b}

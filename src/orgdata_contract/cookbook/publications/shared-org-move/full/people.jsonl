@@ -18,7 +18,7 @@
 ["people_member","id:team-gamma","gh:9001"]
 ["people_member","id:team-gamma","gh:9002"]
 ["people_member","id:team-gamma","ldap:dave"]
-["role_holder","id:team-beta","ldap:bob",{"descriptions":["Bob manages and leads Beta.","Bob is Beta's escalation manager."],"role":"manager"}]
+["role_holder","id:team-beta","ldap:bob",{"descriptions":["Bob is Beta's escalation manager.","Bob manages and leads Beta."],"role":"manager"}]
 ["role_holder","id:team-beta","ldap:bob",{"descriptions":["Bob manages and leads Beta."],"role":"team_lead"}]
 ["role_holder","id:team-gamma","ldap:dave",{"descriptions":["Dave reviews Gamma's documentation for quality."],"role":"qe"}]
 ["role_holder","id:team-gamma","ldap:erin",{"descriptions":["Erin leads Gamma and owns its quality although the People exclusion removes her."],"role":"qe"}]

@@ -1,7 +1,5 @@
 """The cookbook runner and the fixture publications every implementation runs against (OCPCRT-1042)."""
 
-import hashlib
-import json
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 
@@ -19,7 +17,15 @@ from orgdata_contract.cookbook import (
     run_python,
     select,
 )
-from orgdata_contract.descriptor import DESCRIPTOR_FILE
+from orgdata_contract.descriptor import DESCRIPTOR_FILE as PACKAGE_DESCRIPTOR
+from orgdata_contract.publication import (
+    DESCRIPTOR_FILE,
+    MANIFEST_FILE,
+    DatasetHeader,
+    Manifest,
+    publication_digest,
+    sha256,
+)
 
 SHARED_ORG = "shared-org"
 VARIANTS = ("full", "pii_free")
@@ -104,13 +110,18 @@ PUBLICATION_CASES = [
 def test_every_shared_org_revision_has_a_verified_publication(revision: str, variant: str) -> None:
     assert has_publication(SHARED_ORG, revision, variant)
     directory = publication_dir(SHARED_ORG, revision, variant)
-    manifest = json.loads((directory / "manifest.json").read_text())
-    assert manifest["publication_id"] == f"{SHARED_ORG}-{revision}"
-    assert manifest["variant"] == variant
-    for entry in (manifest["descriptor"], *manifest["artifacts"]):
-        content = (directory / entry["path"]).read_bytes()
-        assert (len(content), hashlib.sha256(content).hexdigest()) == (entry["size"], entry["sha256"])
-    assert (directory / "descriptor.json").read_bytes() == DESCRIPTOR_FILE.read_bytes()
+    manifest = Manifest.model_validate_json((directory / MANIFEST_FILE).read_bytes())
+    assert (manifest.publication_id, manifest.variant) == (f"{SHARED_ORG}-{revision}", variant)
+    assert manifest.publication_digest == publication_digest(manifest.artifacts)
+    for entry in (manifest.descriptor, *manifest.artifacts):
+        content = (directory / entry.path).read_bytes()
+        assert (len(content), sha256(content)) == (entry.size, entry.sha256)
+    for artifact in manifest.artifacts:
+        lines = (directory / artifact.path).read_text().splitlines()
+        header = DatasetHeader.model_validate_json(lines[0])
+        assert (header.dataset, header.variant, len(lines) - 1) == (artifact.dataset, variant, artifact.records)
+        assert sha256("\n".join(lines).encode()) == artifact.semantic_digest
+    assert (directory / DESCRIPTOR_FILE).read_bytes() == PACKAGE_DESCRIPTOR.read_bytes()
 
 
 @pytest.mark.parametrize("revision", load_fixture().publications[SHARED_ORG].revisions)

@@ -36,7 +36,8 @@ dev = [
     "mypy>=1.13,<2.0",
     "ruff>=0.6,<0.9",
     # Cookbook checks: parse the YAML entries and their GraphQL queries.
-    "pyyaml>=6.0,<7",
+    # 6.0.1 is the first release with Python 3.12 wheels; 6.0 cannot build on current Cython.
+    "pyyaml>=6.0.1,<7",
     "types-PyYAML>=6.0",
     "graphql-core>=3.2,<4",
 ]

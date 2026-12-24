@@ -1,54 +1,22 @@
 # Changelog
 
-All notable changes to this project are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+All notable changes to orgdata-contract are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The package version and the
+registry version share a compatibility prefix, see [COMPATIBILITY.md](COMPATIBILITY.md).
 
-This project carries **two** version numbers (see [COMPATIBILITY.md](COMPATIBILITY.md)):
-the **package** version (this changelog's headings) and the on-disk
-**`SCHEMA_VERSION`** contract. Their majors move together. Entries that change the
-contract note the `SCHEMA_VERSION` transition and, for a major, link a migration note.
+The orgindex-schema changelog continues on the `release-0.1` branch.
 
 ## [Unreleased]
 
 ### Added
+- The `orgdata-contract` package, published from this repository in place of
+  `orgindex-schema`, whose 0.1.x line continues on the `release-0.1` branch.
+- `orgdata_contract.legacy`, which re-exports the orgindex-schema 0.x index models, so
+  both import paths give the same classes.
 - The first registry of the new contract (`registry/`), compiled by `make registry` into
   `src/orgdata_contract/descriptor.json` and checked for drift by `make registry-check`.
   It covers the entity types, relations, vocabularies and records the shared
-  organizational fixture uses. `orgdata_contract` is not part of the orgindex-schema
-  distribution.
+  organizational fixture uses.
 - A cookbook of questions about the organizational data contract (`cookbook/`), each
   with a GraphQL query, an equivalent Python snippet and the expected answer on a
   fixture revision. CI checks the draft entries' shape until the reader can run them.
-  The package and the JSON shape are unchanged.
-- Documented `cloud_service` components and how to find owners by the
-  `service-name` account tag. The JSON shape is unchanged
-  (`SCHEMA_VERSION` 0.1.0 → 0.1.1).
-- Release engineering: tag-driven publishing to PyPI via Trusted Publishing (OIDC),
-  with build-provenance attestations; TestPyPI dry runs for pre-release tags.
-- Automated **breaking-change gate** (`scripts/schema_compat.py`, `make compat-check`)
-  that classifies a schema change against the last released baseline and fails unless
-  `SCHEMA_VERSION` was bumped to match.
-- `schema/baselines/` released-schema baselines and `make baseline` to refresh them.
-- Package version is now derived from the git tag (`hatch-vcs`); `__version__` is
-  exposed on the package.
-- CI across Python 3.11–3.13; `CONTRIBUTING.md`, `RELEASING.md`, and this
-  changelog.
-- Supply-chain hardening: `zizmor` workflow-security scan in CI; least-privilege
-  workflow tokens (`permissions: {}` default-deny, `persist-credentials: false`);
-  an informational `griffe check` of the Python import surface (becomes a required
-  gate at 1.0.0).
-
-### Changed
-- Documented the **support window / deprecation policy** and the package-major ↔
-  `SCHEMA_VERSION`-major coupling in `COMPATIBILITY.md`.
-
-## [0.1.0] — unreleased
-
-First published release, in **initial development (0.x)**. `SCHEMA_VERSION` 0.1.0 —
-the comprehensive-index contract as produced by the `cyborg` org-indexer and read by
-the `cyborg-data` clients. The shape may still change by `0.x` minor as the first
-consumer is built; the project will cut `1.0.0` once it is validated in a real
-consumer. The package major is coupled to the contract major throughout.
-
-[Unreleased]: https://github.com/openshift-eng/orgindex-schema/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/openshift-eng/orgindex-schema/releases/tag/v0.1.0

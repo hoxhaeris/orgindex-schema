@@ -1,49 +1,31 @@
 # Contributing
 
-This package is the single source of truth for the comprehensive-index contract.
-Changes to the schema ripple to the `cyborg` producer and every consumer, so the
-gates below are strict by design.
+This repository holds the organizational data contract. Changes ripple to the `cyborg` producer, the `orgdatacore` reader and every consumer, so the gates are strict by design.
 
 ## Setup
 
-The project uses [uv](https://docs.astral.sh/uv/). No manual virtualenv needed:
+The project uses [uv](https://docs.astral.sh/uv/). No manual virtualenv is needed:
 
 ```bash
 uv run --extra dev pytest      # run anything through uv
 make all                       # the full gate CI runs
 ```
 
-`make all` = lint + format-check + typecheck + test + schema-drift gate +
-breaking-change gate.
+`make all` runs lint, format-check, typecheck, the tests and the registry drift gate.
 
-## Changing the schema
+## Changing the registry
 
-1. Edit the models in `src/orgindex_schema/models.py`.
-2. Bump `SCHEMA_VERSION` in `src/orgindex_schema/version.py` per
-   [COMPATIBILITY.md](COMPATIBILITY.md) (additive → minor, breaking → major).
-3. `make schema` to regenerate `index.schema.json`; commit it.
-4. `make compat-check` to confirm the version bump matches the detected change
-   class. CI runs this too and will block a mismatch.
-5. Add a `CHANGELOG.md` entry under `Unreleased`.
+1. Edit or add a YAML file under `registry/`, one element per file. New elements start as experimental.
+2. Run `make registry` to recompile `src/orgdata_contract/descriptor.json`, and commit it. CI fails on a stale descriptor.
+3. Add or update cookbook entries for the elements you touch. Stable elements need at least one.
+4. Add a `CHANGELOG.md` entry under `Unreleased`.
 
-A **breaking** change (major) is a coordinated rollout — see the major checklist in
-[RELEASING.md](RELEASING.md). Do not merge one without agreeing the producer/consumer
-rollout order first.
+The registry owner, currently Eris Hoxha, reviews every privacy classification.
+
+## Changing the 0.x index models
+
+They live in `orgindex-schema` on the `release-0.1` branch. Open those pull requests against that branch.
 
 ## Dependencies
 
-- `uv.lock` is committed; if you change dependencies, run `uv lock` and commit it
-  (CI runs `uv lock --check`).
-- Runtime deps must stay minimal (pydantic only) — this package is depended on by
-  both the producer and every consumer, so keep its footprint tiny.
-- **Dev tooling (ruff/mypy/pytest) is bumped by hand**, not by Dependabot (it only
-  tracks `pydantic` + GitHub Actions). To adopt a newer version, widen the bound in
-  `pyproject.toml` *and* run `uv lock` in the same change, then fix any new
-  lint/type findings — keeping the cap and the lock in sync.
-
-## Ground rules
-
-- Keep the schema modeling the index **exactly as written to disk** (round-trip
-  must hold); query-time types stay in the consumers.
-- Match the surrounding style; strict mypy and ruff must pass.
-- Reviews/approvals follow `OWNERS`.
+`uv.lock` is committed. If you change dependencies, run `uv lock` and commit it. CI fails on a stale lock file.

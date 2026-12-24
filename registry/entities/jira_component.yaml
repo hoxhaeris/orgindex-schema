@@ -5,7 +5,7 @@ jira_component:
     jira:WIDGET/API. Component names repeat across projects, so only the ID is unique.
   owner: cyborg
   stability: experimental
-  since: 0.1.0
+  since: 0.2.0
   privacy: organizational
   namespace: jira
   names_unique: false

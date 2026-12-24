@@ -13,4 +13,4 @@ jira_mapping:
   dataset: core
   owner: cyborg
   stability: experimental
-  since: 0.1.0
+  since: 0.2.0

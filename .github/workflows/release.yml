@@ -39,27 +39,27 @@ jobs:
           uv run --with packaging python - <<'PY'
           import os, sys
           from packaging.version import Version, InvalidVersion
-          from orgindex_schema import SCHEMA_VERSION
+          from orgdata_contract.descriptor import load_descriptor
 
           raw = os.environ["TAG_NAME"].removeprefix("v")
           try:
               pkg = Version(raw)
           except InvalidVersion as exc:
               sys.exit(f"::error::tag '{raw}' is not a valid PEP 440 version: {exc}")
-          schema = Version(SCHEMA_VERSION)
+          registry = Version(load_descriptor().registry_version)
 
           # Coupling: package and contract share the compatibility prefix — the
           # major always, and (while 0.x) the minor too, since consumers pin on it.
-          mismatch = pkg.major != schema.major or (pkg.major == 0 and pkg.minor != schema.minor)
+          mismatch = pkg.major != registry.major or (pkg.major == 0 and pkg.minor != registry.minor)
           if mismatch:
               sys.exit(
-                  f"::error::package {pkg} and SCHEMA_VERSION {schema} must share the "
+                  f"::error::package {pkg} and registry version {registry} must share the "
                   f"compatibility prefix (major; also minor while 0.x) — see COMPATIBILITY.md"
               )
 
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               out.write(f"prerelease={'true' if pkg.is_prerelease else 'false'}\n")
-          print(f"tag={pkg} schema={schema} prerelease={pkg.is_prerelease}")
+          print(f"tag={pkg} registry={registry} prerelease={pkg.is_prerelease}")
           PY
 
       - run: uv build

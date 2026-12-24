@@ -4,7 +4,7 @@ jira_project:
     A Jira project that teams map to, keyed by its project key, for example jira:WIDGET.
   owner: cyborg
   stability: experimental
-  since: 0.1.0
+  since: 0.2.0
   privacy: organizational
   namespace: jira
   names_unique: true

@@ -1,7 +1,7 @@
 # Registry header: versions, privacy classes and the variants they allow, identity namespaces,
 # alias types and datasets. Elements live one per file under vocabularies/, records/, entities/
 # and relations/. An element declares only its privacy class; its variants follow from the class.
-version: 0.1.0
+version: 0.2.0
 primitive_version: 1
 
 privacy_classes:

@@ -5,7 +5,7 @@ external:
     login is an alias with history, because logins can be renamed and reused.
   owner: cyborg
   stability: experimental
-  since: 0.1.0
+  since: 0.2.0
   privacy: personal
   namespace: gh
   names_unique: false

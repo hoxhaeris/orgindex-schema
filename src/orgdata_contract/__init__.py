@@ -1,4 +1,5 @@
-"""The organizational data contract: the registry descriptor that every publication carries.
+"""The organizational data contract.
 
-This package is not part of the orgindex-schema distribution. OCPCRT-1035 decides how it ships.
+`orgdata_contract.descriptor` holds the compiled registry descriptor that every publication
+carries, and `orgdata_contract.legacy` re-exports the 0.x index models from orgindex-schema.
 """

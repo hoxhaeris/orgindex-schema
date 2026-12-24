@@ -23,7 +23,7 @@ When the reader and the GraphQL service can load the fixture, CI will run both f
 - `run_python(entry.python, view, answer.evaluation_time)` runs a snippet with `view` bound and returns the value of its last expression. An error with a `code` attribute becomes a `SnippetError`, which `compare_error` matches against error answers.
 - `select(result, path)` follows a select path, and `compare(answer, selected)` returns `None` on a match, or what differs.
 
-Rows compare only the keys the expected row names, so an answer states what the question is about and nothing more.
+Rows compare only the keys the expected row names, so an answer states what the question is about and nothing more. Keys use GraphQL field names, and a Python result may carry the same field in snake_case, such as `review_state` for `reviewState`. An entry with dated answers declares and uses `$evaluationTime` in its query and `evaluation_time` in its snippet.
 
 ## Fixture publications
 

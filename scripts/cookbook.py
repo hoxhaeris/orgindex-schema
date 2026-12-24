@@ -11,9 +11,10 @@ import ast
 import json
 import re
 
-from graphql import GraphQLSyntaxError, OperationDefinitionNode, parse
+from graphql import GraphQLSyntaxError, OperationDefinitionNode, VariableNode, Visitor, parse, visit
 
 from orgdata_contract.cookbook import (
+    EVALUATION_TIME_NAME,
     EVALUATION_TIME_VARIABLE,
     Answer,
     Entry,
@@ -53,9 +54,12 @@ def entry_problems(entry: Entry, fixture: Fixture) -> list[str]:
     if publication is None:
         return [*problems, f"unknown publication {entry.publication!r}"]
 
-    runner_variables = {EVALUATION_TIME_VARIABLE} if any(a.evaluated_at for a in entry.answers) else set()
+    dated = any(answer.evaluated_at for answer in entry.answers)
+    runner_variables = {EVALUATION_TIME_VARIABLE} if dated else set()
     problems.extend(_graphql_problems(entry.graphql, runner_variables))
     problems.extend(_python_problems(entry.python))
+    if dated:
+        problems.extend(_evaluation_time_problems(entry))
     for form, path in (("graphql", entry.graphql.select), ("python", entry.python.select)):
         if not SELECT_PATH.match(path):
             problems.append(f"{form} select path {path!r} is not dotted field names with optional []")
@@ -96,3 +100,33 @@ def _python_problems(form: PythonForm) -> list[str]:
     if not module.body or not isinstance(module.body[-1], ast.Expr):
         return ["Python snippet does not end in an expression that gives the result"]
     return []
+
+
+def _evaluation_time_problems(entry: Entry) -> list[str]:
+    """A dated answer only means something if both forms pass its evaluation time on."""
+    problems: list[str] = []
+    try:
+        document = parse(entry.graphql.query)
+    except GraphQLSyntaxError:
+        return problems
+    operations = [node for node in document.definitions if isinstance(node, OperationDefinitionNode)]
+    declared = {d.variable.name.value for op in operations for d in op.variable_definitions or ()}
+    used: set[str] = set()
+
+    class _Uses(Visitor):
+        def enter_variable(self, node: VariableNode, *_: object) -> None:
+            used.add(node.name.value)
+
+    for operation in operations:
+        visit(operation.selection_set, _Uses())
+    if EVALUATION_TIME_VARIABLE not in declared:
+        problems.append(f"dated answers need the GraphQL variable ${EVALUATION_TIME_VARIABLE}")
+    elif EVALUATION_TIME_VARIABLE not in used:
+        problems.append(f"GraphQL declares ${EVALUATION_TIME_VARIABLE} but never uses it")
+    try:
+        names = {node.id for node in ast.walk(ast.parse(entry.python.code)) if isinstance(node, ast.Name)}
+    except SyntaxError:
+        return problems
+    if EVALUATION_TIME_NAME not in names:
+        problems.append(f"dated answers need the Python name {EVALUATION_TIME_NAME}")
+    return problems

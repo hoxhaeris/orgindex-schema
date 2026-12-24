@@ -64,6 +64,20 @@ def test_rows_compare_the_keys_they_name_in_order() -> None:
     assert compare(answer, [{**row, "types": ["operating_model", "release_framework"]}]) is not None
 
 
+@dataclass(frozen=True)
+class CoverageRow:
+    team: Node
+    ended: bool
+    review_state: str
+
+
+def test_rows_name_fields_as_graphql_does() -> None:
+    answer = Answer(revision="current", rows=({"team": {"id": "id:a"}, "ended": False, "reviewState": "due"},))
+    assert compare(answer, [CoverageRow(Node("id:a", "A"), False, "due")]) is None
+    assert compare(answer, [{"team": {"id": "id:a"}, "ended": False, "reviewState": "due"}]) is None
+    assert compare(answer, [CoverageRow(Node("id:a", "A"), False, "overdue")]) is not None
+
+
 def test_values_data_and_errors() -> None:
     assert compare(Answer(revision="a", value=3), 3) is None
     assert compare(Answer(revision="a", data={"x": [1]}), {"x": [1]}) is None

@@ -14,6 +14,7 @@ producer all run against the same bytes (OCPCRT-1042).
 from __future__ import annotations
 
 import ast
+import re
 from collections.abc import Mapping, Sequence
 from datetime import UTC, date, datetime, time
 from enum import StrEnum
@@ -33,6 +34,7 @@ EVALUATION_TIME_VARIABLE = "evaluationTime"
 EVALUATION_TIME_NAME = "evaluation_time"
 FULL = "full"
 ANSWER_KINDS = ("ids", "rows", "data", "value", "error")
+_CAMEL_BOUNDARY = re.compile(r"(?<=[a-z0-9])(?=[A-Z])")
 FLATTEN = "[]"
 
 
@@ -172,10 +174,14 @@ def run_python(form: PythonForm, view: object, evaluation_time: datetime | None 
 
 
 def field(value: object, name: str) -> object:
-    """A field of a GraphQL response mapping or of a reader result object."""
+    """A field of a GraphQL response mapping or of a reader result object.
+
+    Answers name fields as GraphQL does, so a Python result may carry reviewState as review_state.
+    """
+    snake = _CAMEL_BOUNDARY.sub("_", name).lower()
     if isinstance(value, Mapping):
-        return value[name]
-    return getattr(value, name)
+        return value[name] if name in value else value[snake]
+    return getattr(value, name) if hasattr(value, name) else getattr(value, snake)
 
 
 def select(value: object, path: str) -> object:

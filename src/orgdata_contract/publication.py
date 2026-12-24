@@ -30,9 +30,16 @@ DIGEST_RULES = 1
 
 
 class ElementStatus(StrEnum):
-    """Whether a variant carries an element: produced and complete, withheld, or never computed."""
+    """Whether a variant carries an element, and what its absence of a fact means.
+
+    present: produced, and every data source it depends on was read completely, so a missing
+    fact is a confirmed negative. incomplete: produced, but a data source it depends on was
+    incomplete, so the facts present are true and a missing one proves nothing. redacted:
+    withheld from this variant. not_produced: never computed by this producer.
+    """
 
     PRESENT = "present"
+    INCOMPLETE = "incomplete"
     REDACTED = "redacted"
     NOT_PRODUCED = "not_produced"
 
@@ -41,19 +48,22 @@ class Encoding(StrEnum):
     JSON_LINES = "jsonl"
 
 
-class Source(StrEnum):
-    GIT = "git"
-    LDAP = "ldap"
-
-
 class _Model(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
 class SourceObservation(_Model):
-    source: Source
-    observed_at: datetime
+    """One read of a data source.
+
+    source is a code of the registry's data_source vocabulary, which grows. instance names the
+    deployment read, such as the configuration repository or the directory host, and revision
+    the state observed, such as a commit or a snapshot identifier.
+    """
+
+    source: str
+    instance: str | None = None
     revision: str | None = None
+    observed_at: datetime
     complete: bool
 
 

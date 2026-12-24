@@ -9,20 +9,29 @@
   "publication_digest": "f0b23c5d985594472d953d88418d59dc7d6ce2f7a77a5979daba5c168d8ed0b2",
   "descriptor": {
     "path": "descriptor.json",
-    "sha256": "4e86dd0bc577df993def5479ec62a9ad21112c7c8d702d4c3c03796b84a6428b",
-    "size": 35913
+    "sha256": "a620f9998a58b7b9fc2b5b377b8d5e58e881f8157e554ffe778fa8238537c6fd",
+    "size": 37694
   },
   "sources": [
     {
       "source": "git",
-      "observed_at": "2026-09-30T12:00:00Z",
+      "instance": "shared_org fixture",
       "revision": "rename",
+      "observed_at": "2026-09-30T12:00:00Z",
       "complete": true
     },
     {
       "source": "ldap",
-      "observed_at": "2026-09-30T12:00:00Z",
+      "instance": "fake directory",
       "revision": null,
+      "observed_at": "2026-09-30T12:00:00Z",
+      "complete": true
+    },
+    {
+      "source": "github",
+      "instance": "fake GitHub accounts",
+      "revision": null,
+      "observed_at": "2026-09-30T12:00:00Z",
       "complete": true
     }
   ],

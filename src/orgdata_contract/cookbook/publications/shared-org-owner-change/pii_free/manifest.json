@@ -6,11 +6,11 @@
   "primitive_version": 1,
   "producer_version": "fixture",
   "digest_rules": 1,
-  "publication_digest": "c9d073f52294e8d7266df1f5e57e9f6f1361ad2a061cc73eef2f3e6bcc2c5e14",
+  "publication_digest": "4a6653facbab43e1c4c9b01a243b6cfab9130b14fbcbe6a4595c6874d7b08ed6",
   "descriptor": {
     "path": "descriptor.json",
-    "sha256": "b00810cd19bb0a5eb84e870a5ba334cf0a7a9f81268f3bfd5cd22e27350bc09f",
-    "size": 36081
+    "sha256": "4e86dd0bc577df993def5479ec62a9ad21112c7c8d702d4c3c03796b84a6428b",
+    "size": 35913
   },
   "sources": [
     {
@@ -29,21 +29,21 @@
   "artifacts": [
     {
       "path": "components.jsonl",
-      "sha256": "f80150e7689dc60e3c447e0c82c2b1805d0fd7c5034e1a1ec2a092982e40eda8",
-      "size": 983,
+      "sha256": "4aa419b51d7d0daa7f83b255dc4a6bf5cd0abf92198a4d2185f41654088aa7cb",
+      "size": 790,
       "dataset": "components",
       "encoding": "jsonl",
       "records": 6,
-      "semantic_digest": "000255d0512143f405beaeb16ec242c66315affacb4c0d099b7931091f90e70d"
+      "semantic_digest": "e44fd2eb353a9d1dd9cd9cf0059c94feea97924726acb33b517f73ab36491383"
     },
     {
       "path": "core.jsonl",
-      "sha256": "4bf50e5728515a29a7a6dbd7739d44264dec36ecc786fad278fc3134d9254bb2",
-      "size": 3905,
+      "sha256": "058826473019577f1711cbeb6edbb1b7213d7c83ce1dfd7437cdef88b98d0170",
+      "size": 2749,
       "dataset": "core",
       "encoding": "jsonl",
       "records": 16,
-      "semantic_digest": "053763f8305fbddca443efd79c7a8a2ae749f7a6b58cf78e4a5e57d9460bbeb3"
+      "semantic_digest": "46997f403332f84386cc65ec31e0abf7be91516319a3a273fb91b3048fb225df"
     },
     {
       "path": "people.jsonl",

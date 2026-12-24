@@ -12,5 +12,5 @@ component:
   dataset: components
   attributes:
     name: {type: string, summary: The component name. Names are unique among components., filterable: true, orderable: true}
-    description: {type: text, optional: true, summary: What the component does.}
+    description: {type: text, optional: true, privacy: personal, summary: What the component does.}
     kind: {type: "code:component_kind", summary: What kind of component it is., filterable: true}

@@ -22,5 +22,7 @@ This first version covers what the shared organizational fixture and the cookboo
 ## Choices for review
 
 - `bot` is `organizational`, because an automation account is not a person. `employee` and `external` are `personal`.
+- Free text is `personal` until descriptions pass a public-text review, because it can name people: the `description` of organizations, pillars, team groups, teams and components, and of context items. The PII-free variant leaves it out.
+- Every variant's descriptor lists every element with the variants that carry it, so a consumer can see what exists and what a stronger grant would add. Element names and descriptions are public text and are reviewed as such. An element whose existence is itself sensitive needs another mechanism, which the registry does not offer.
 - Vocabularies whose values grow, such as role types and component kinds, are extensible and publish string codes. `inheritance_mode` is closed.
 - The `context_type` codes and descriptions are copied from orglib's `ContextType`, so both start identical.

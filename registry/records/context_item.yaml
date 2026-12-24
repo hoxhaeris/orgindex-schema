@@ -9,7 +9,7 @@ context_item:
   fields:
     name: {type: string, summary: Human-readable name of the document.}
     types: {type: "list[code:context_type]", summary: What the document is about.}
-    description: {type: text, optional: true, summary: What the document covers.}
+    description: {type: text, optional: true, privacy: personal, summary: What the document covers.}
     url: {type: url, optional: true, summary: Where the document lives.}
     owner: {type: string, optional: true, summary: "Who maintains the document, as a configuration path or a Rover group name."}
     inheritance: {type: "code:inheritance_mode", summary: How the document interacts with inherited context.}

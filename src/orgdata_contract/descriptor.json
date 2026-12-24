@@ -204,10 +204,9 @@
           "type": "text",
           "summary": "What the document covers.",
           "optional": true,
-          "privacy": null,
+          "privacy": "personal",
           "variants": [
-            "full",
-            "pii_free"
+            "full"
           ],
           "filterable": false,
           "orderable": false
@@ -342,10 +341,9 @@
           "type": "text",
           "summary": "What the component does.",
           "optional": true,
-          "privacy": "organizational",
+          "privacy": "personal",
           "variants": [
-            "full",
-            "pii_free"
+            "full"
           ],
           "filterable": false,
           "orderable": false
@@ -547,10 +545,9 @@
           "type": "text",
           "summary": "What the entity does.",
           "optional": true,
-          "privacy": "organizational",
+          "privacy": "personal",
           "variants": [
-            "full",
-            "pii_free"
+            "full"
           ],
           "filterable": false,
           "orderable": false
@@ -602,10 +599,9 @@
           "type": "text",
           "summary": "What the entity does.",
           "optional": true,
-          "privacy": "organizational",
+          "privacy": "personal",
           "variants": [
-            "full",
-            "pii_free"
+            "full"
           ],
           "filterable": false,
           "orderable": false
@@ -657,10 +653,9 @@
           "type": "text",
           "summary": "What the entity does.",
           "optional": true,
-          "privacy": "organizational",
+          "privacy": "personal",
           "variants": [
-            "full",
-            "pii_free"
+            "full"
           ],
           "filterable": false,
           "orderable": false
@@ -712,10 +707,9 @@
           "type": "text",
           "summary": "What the entity does.",
           "optional": true,
-          "privacy": "organizational",
+          "privacy": "personal",
           "variants": [
-            "full",
-            "pii_free"
+            "full"
           ],
           "filterable": false,
           "orderable": false

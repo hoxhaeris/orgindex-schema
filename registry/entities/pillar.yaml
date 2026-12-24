@@ -11,7 +11,7 @@ pillar:
   dataset: core
   attributes:
     name: {type: string, summary: The display name. Names are unique within the type., filterable: true, orderable: true}
-    description: {type: text, optional: true, summary: What the entity does.}
+    description: {type: text, optional: true, privacy: personal, summary: What the entity does.}
     resolved_context:
       type: "list[record:context_item]"
       summary: Every context document that applies, from the root down, with superseded types removed.

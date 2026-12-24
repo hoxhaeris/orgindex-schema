@@ -1,0 +1,16 @@
+related_component:
+  summary: A component another component links to.
+  description: >
+    A typed link between two components, such as an input or a bugs component. A link confers no
+    ownership of either component.
+  from: [component]
+  to: [component]
+  inverse: related_by
+  multiplicity: many
+  attributes:
+    types: {type: "list[code:related_component_type]", summary: How the components relate., filterable: true}
+  privacy: organizational
+  dataset: components
+  owner: cyborg
+  stability: experimental
+  since: 0.1.0

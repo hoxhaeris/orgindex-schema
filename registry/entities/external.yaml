@@ -1,0 +1,15 @@
+external:
+  summary: An external collaborator on GitHub.
+  description: >
+    A person outside the company who collaborates through GitHub, keyed by numeric GitHub ID. Their
+    login is an alias with history, because logins can be renamed and reused.
+  owner: cyborg
+  stability: experimental
+  since: 0.1.0
+  privacy: personal
+  namespace: gh
+  names_unique: false
+  dataset: people
+  aliases: [github_login, email]
+  attributes:
+    display_name: {type: string, summary: "The name shown for the collaborator, usually their login.", filterable: true}

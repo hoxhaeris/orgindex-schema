@@ -1,0 +1,14 @@
+parent:
+  summary: The organizational unit directly above an entity.
+  description: >
+    A team, team group or pillar names one parent. Organizations are roots and have none. The
+    inverse lists the entities directly below.
+  from: [team, team_group, pillar]
+  to: [team_group, pillar, org]
+  inverse: children
+  multiplicity: one
+  privacy: organizational
+  dataset: core
+  owner: cyborg
+  stability: experimental
+  since: 0.1.0

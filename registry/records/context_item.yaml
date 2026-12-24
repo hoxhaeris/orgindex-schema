@@ -1,0 +1,16 @@
+context_item:
+  summary: One authoritative document that applies to an entity.
+  description: >
+    An item of resolved context. Context resolves from the root down, so an entity's resolved
+    context holds its ancestors' documents and its own, with superseded types removed.
+  owner: cyborg
+  stability: experimental
+  since: 0.1.0
+  fields:
+    name: {type: string, summary: Human-readable name of the document.}
+    types: {type: "list[code:context_type]", summary: What the document is about.}
+    description: {type: text, optional: true, privacy: personal, summary: What the document covers.}
+    url: {type: url, optional: true, summary: Where the document lives.}
+    owner: {type: string, optional: true, summary: "Who maintains the document, as a configuration path or a Rover group name."}
+    inheritance: {type: "code:inheritance_mode", summary: How the document interacts with inherited context.}
+    source: {type: id, summary: ID of the entity that declares the document.}

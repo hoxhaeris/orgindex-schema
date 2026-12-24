@@ -1,0 +1,17 @@
+employee:
+  summary: A person in LDAP.
+  description: >
+    Anyone with an LDAP entry, keyed by UID, whatever their employment type. Display names are
+    not unique, so a name lookup returns a list. GitHub logins, emails and Slack IDs are aliases
+    with history.
+  owner: cyborg
+  stability: experimental
+  since: 0.1.0
+  privacy: personal
+  namespace: ldap
+  names_unique: false
+  dataset: people
+  aliases: [github_login, email, slack_id]
+  attributes:
+    display_name: {type: string, summary: The name shown for the person., filterable: true, orderable: true}
+    job_title: {type: string, optional: true, summary: The person's job title in LDAP., filterable: true}

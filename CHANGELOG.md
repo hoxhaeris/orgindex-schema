@@ -11,6 +11,11 @@ contract note the `SCHEMA_VERSION` transition and, for a major, link a migration
 ## [Unreleased]
 
 ### Added
+- The first registry of the new contract (`registry/`), compiled by `make registry` into
+  `src/orgdata_contract/descriptor.json` and checked for drift by `make registry-check`.
+  It covers the entity types, relations, vocabularies and records the shared
+  organizational fixture uses. `orgdata_contract` is not part of the orgindex-schema
+  distribution.
 - A cookbook of questions about the organizational data contract (`cookbook/`), each
   with a GraphQL query, an equivalent Python snippet and the expected answer on a
   fixture revision. CI checks the draft entries' shape until the reader can run them.

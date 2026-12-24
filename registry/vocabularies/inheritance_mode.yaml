@@ -1,0 +1,12 @@
+inheritance_mode:
+  summary: How a context document interacts with context inherited from above.
+  description: >
+    An additive document joins the inherited ones. A superseding document removes only the
+    overlapping context types from inherited documents, which keep their other types.
+  owner: cyborg
+  stability: experimental
+  since: 0.1.0
+  extensible: false
+  codes:
+    additive: Joins the inherited documents.
+    supersedes: Replaces the inherited documents for the context types it declares.

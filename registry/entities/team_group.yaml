@@ -1,0 +1,17 @@
+team_group:
+  summary: A team group, a set of related teams.
+  description: >
+    A team group names a pillar or an organization as its parent, and teams sit below it.
+  owner: cyborg
+  stability: experimental
+  since: 0.1.0
+  privacy: organizational
+  namespace: id
+  names_unique: true
+  dataset: core
+  attributes:
+    name: {type: string, summary: The display name. Names are unique within the type., filterable: true, orderable: true}
+    description: {type: text, optional: true, privacy: personal, summary: What the entity does.}
+    resolved_context:
+      type: "list[record:context_item]"
+      summary: Every context document that applies, from the root down, with superseded types removed.

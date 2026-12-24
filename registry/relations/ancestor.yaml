@@ -1,0 +1,15 @@
+ancestor:
+  summary: Every organizational unit above an entity, up to its organization.
+  description: >
+    The transitive closure of parent. The inverse, descendant, lists every entity below an
+    organizational unit. Readers derive it from the parent assignments.
+  from: [team, team_group, pillar]
+  to: [team_group, pillar, org]
+  inverse: descendant
+  multiplicity: many
+  derivation:
+    closure: parent
+  privacy: organizational
+  owner: cyborg
+  stability: experimental
+  since: 0.1.0

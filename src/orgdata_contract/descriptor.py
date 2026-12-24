@@ -7,6 +7,8 @@ never derive visibility themselves.
 
 from __future__ import annotations
 
+import re
+from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
 
@@ -57,8 +59,9 @@ class Described(_Model):
 class Attribute(_Model):
     """An attribute of an entity type or relation, or a field of a record.
 
-    privacy is the attribute's effective class, inherited from its element unless it is stricter.
-    It is None for record fields, which take the visibility of the attribute that holds the record.
+    privacy is the attribute's effective class: its element's class unless it declares a stricter
+    one. A record field without a class has privacy None and takes the visibility of the attribute
+    that holds the record. A record field that declares a class narrows that visibility further.
     """
 
     type: str
@@ -68,6 +71,59 @@ class Attribute(_Model):
     variants: tuple[str, ...]
     filterable: bool
     orderable: bool
+
+
+class Primitive(StrEnum):
+    STRING = "string"
+    TEXT = "text"
+    INTEGER = "integer"
+    BOOLEAN = "boolean"
+    DATE = "date"
+    DATETIME = "datetime"
+    URL = "url"
+    ID = "id"
+
+
+class TypeKind(StrEnum):
+    PRIMITIVE = "primitive"
+    CODE = "code"
+    RECORD = "record"
+    REF = "ref"
+    LIST = "list"
+
+
+_REFERENCE_KINDS = frozenset({TypeKind.CODE, TypeKind.RECORD, TypeKind.REF})
+_LIST_TYPE = re.compile(r"^list\[(.+)\]$")
+
+
+@dataclass(frozen=True)
+class ValueType:
+    """A parsed attribute type: a primitive, a vocabulary code, a record, an entity reference or a list.
+
+    name is the primitive, the vocabulary, the record or the entity type. item is a list's element type.
+    """
+
+    kind: TypeKind
+    name: str
+    item: ValueType | None = None
+
+
+def parse_type(type_name: str) -> ValueType:
+    """Parse a registry type, such as text, code:role_type, record:context_item or list[ref:team].
+
+    The compiler, the producer and the readers share this one grammar. Raises ValueError for any
+    other spelling. Whether the named vocabulary, record or entity type exists is the caller's check.
+    """
+    if inner := _LIST_TYPE.match(type_name):
+        return ValueType(TypeKind.LIST, type_name, parse_type(inner.group(1)))
+    prefix, separator, target = type_name.partition(":")
+    if separator:
+        if prefix not in _REFERENCE_KINDS or not target:
+            raise ValueError(f"unknown type {type_name!r}")
+        return ValueType(TypeKind(prefix), target)
+    if type_name not in Primitive.__members__.values():
+        raise ValueError(f"unknown type {type_name!r}")
+    return ValueType(TypeKind.PRIMITIVE, type_name)
 
 
 class Vocabulary(Lifecycle):

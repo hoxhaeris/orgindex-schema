@@ -8,7 +8,7 @@ import pytest
 from scripts.cookbook import load_entries
 from scripts.registry import REGISTRY_DIR, RegistryError, compile_registry
 
-from orgdata_contract.descriptor import DESCRIPTOR_FILE, load_descriptor
+from orgdata_contract.descriptor import DESCRIPTOR_FILE, TypeKind, ValueType, load_descriptor, parse_type
 
 DESCRIPTOR = compile_registry()
 
@@ -139,6 +139,41 @@ MISTAKES = [
         "a derived relation is computed by readers and has no dataset",
         id="derived-dataset",
     ),
+    pytest.param(
+        "records/context_item.yaml",
+        "privacy: personal, summary: What the document covers.",
+        "privacy: personal, privacy: organizational, summary: What the document covers.",
+        "context_item.yaml: line 12: duplicate key 'privacy'",
+        id="duplicate-inline-key",
+    ),
+    pytest.param(
+        "entities/team.yaml",
+        "  privacy: organizational\n",
+        "  privacy: organizational\n  privacy: personal\n",
+        "team.yaml: line 9: duplicate key 'privacy'",
+        id="duplicate-block-key",
+    ),
+    pytest.param(
+        "relations/effective_member.yaml",
+        "union: [people_member, role_holder]",
+        "union: []",
+        "derivation.union: names at least one relation",
+        id="empty-union",
+    ),
+    pytest.param(
+        "relations/ancestor.yaml",
+        "closure: parent",
+        "closure: owns",
+        "'owns' does not connect the declared entity types",
+        id="closure-endpoints",
+    ),
+    pytest.param(
+        "relations/effective_member.yaml",
+        "  privacy: personal\n",
+        "  privacy: organizational\n",
+        "is less strict than 'people_member', which it derives from",
+        id="derived-privacy",
+    ),
 ]
 
 
@@ -148,3 +183,44 @@ def test_a_registry_mistake_is_reported(registry: Path, relative: str, old: str,
     with pytest.raises(RegistryError) as raised:
         compile_registry(registry)
     assert any(message in problem for problem in raised.value.problems), raised.value.problems
+
+
+def test_free_text_stays_personal() -> None:
+    """Descriptions can name people, so they stay out of the PII-free variant until a deliberate policy change."""
+    for entity_type in ("org", "pillar", "team_group", "team", "component"):
+        assert DESCRIPTOR.entity_types[entity_type].attributes["description"].variants == ("full",), entity_type
+    assert DESCRIPTOR.records["context_item"].fields["description"].variants == ("full",)
+
+
+def test_jira_component_names_repeat_across_projects() -> None:
+    assert DESCRIPTOR.entity_types["jira_component"].names_unique is False
+
+
+@pytest.mark.parametrize(
+    ("type_name", "expected"),
+    [
+        ("text", ValueType(TypeKind.PRIMITIVE, "text")),
+        ("code:role_type", ValueType(TypeKind.CODE, "role_type")),
+        ("ref:team", ValueType(TypeKind.REF, "team")),
+        (
+            "list[record:context_item]",
+            ValueType(TypeKind.LIST, "list[record:context_item]", ValueType(TypeKind.RECORD, "context_item")),
+        ),
+    ],
+)
+def test_parse_type_reads_the_registry_grammar(type_name: str, expected: ValueType) -> None:
+    assert parse_type(type_name) == expected
+
+
+@pytest.mark.parametrize("type_name", ["widget", "code:", "list:text", "primitive:text", "list[]", "ref"])
+def test_parse_type_refuses_anything_else(type_name: str) -> None:
+    with pytest.raises(ValueError, match="unknown type"):
+        parse_type(type_name)
+
+
+def test_every_registered_type_parses() -> None:
+    attributes = [a for t in DESCRIPTOR.entity_types.values() for a in t.attributes.values()]
+    attributes += [a for r in DESCRIPTOR.relations.values() for a in r.attributes.values()]
+    attributes += [f for r in DESCRIPTOR.records.values() for f in r.fields.values()]
+    for attribute in attributes:
+        parse_type(attribute.type)

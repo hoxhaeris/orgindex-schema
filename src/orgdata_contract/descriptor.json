@@ -452,7 +452,7 @@
     },
     "jira_component": {
       "summary": "A component within a Jira project.",
-      "description": "A Jira component that teams map to, keyed by its project key and component name, for example jira:WIDGET/API.\n",
+      "description": "A Jira component that teams map to, keyed by its project key and component name, for example jira:WIDGET/API. Component names repeat across projects, so only the ID is unique.\n",
       "owner": "cyborg",
       "stability": "experimental",
       "since": "0.1.0",
@@ -463,7 +463,7 @@
         "pii_free"
       ],
       "namespace": "jira",
-      "names_unique": true,
+      "names_unique": false,
       "dataset": "core",
       "aliases": [],
       "attributes": {

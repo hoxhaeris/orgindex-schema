@@ -32,15 +32,15 @@ from orgdata_contract.descriptor import (
     Record,
     Relation,
     Stability,
+    TypeKind,
     Vocabulary,
+    parse_type,
 )
 
 REGISTRY_DIR = Path(__file__).resolve().parent.parent / "registry"
 ELEMENT_KINDS = ("vocabularies", "records", "entities", "relations")
-PRIMITIVE_TYPES = frozenset({"string", "text", "integer", "boolean", "date", "datetime", "url", "id"})
 SNAKE_CASE = re.compile(r"^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$")
 SEMVER = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
-LIST_TYPE = re.compile(r"^list\[(.+)\]$")
 
 ModelT = TypeVar("ModelT", bound=BaseModel)
 
@@ -142,9 +142,35 @@ def compile_registry(root: Path = REGISTRY_DIR) -> Descriptor:
     return descriptor
 
 
+class _DuplicateKeyError(yaml.YAMLError):
+    def __init__(self, key: object, line: int) -> None:
+        super().__init__(f"line {line}: duplicate key {key!r}")
+
+
+class _UniqueKeyLoader(yaml.SafeLoader):
+    """A YAML loader that refuses a repeated key in any mapping, block or inline, at any depth.
+
+    The default loader keeps the last value, so a second privacy key could silently loosen a class.
+    """
+
+    def construct_mapping(self, node: yaml.MappingNode, deep: bool = False) -> dict[Any, Any]:
+        self.flatten_mapping(node)
+        seen: set[object] = set()
+        for key_node, _ in node.value:
+            key = self.construct_object(key_node, deep=deep)
+            if key in seen:
+                raise _DuplicateKeyError(key, key_node.start_mark.line + 1)
+            seen.add(key)
+        return super().construct_mapping(node, deep=deep)
+
+
 def _read(path: Path, problems: list[str]) -> Any:
     try:
-        return yaml.safe_load(path.read_text())
+        # _UniqueKeyLoader extends SafeLoader, so it constructs plain data only.
+        return yaml.load(path.read_text(), Loader=_UniqueKeyLoader)
+    except _DuplicateKeyError as error:
+        problems.append(f"{path.name}: {error}")
+        return None
     except (OSError, yaml.YAMLError) as error:
         problems.append(f"{path.name}: cannot be read: {error}")
         return None
@@ -227,20 +253,21 @@ class _Checker:
         return tuple(sorted(privacy_class.variants))
 
     def _type(self, kind: str, name: str, field: str, type_name: str) -> None:
-        inner = LIST_TYPE.match(type_name)
-        if inner:
-            self._type(kind, name, field, inner.group(1))
+        try:
+            value_type = parse_type(type_name)
+        except ValueError:
+            self._report(kind, name, field, f"unknown type {type_name!r}")
             return
-        prefix, _, target = type_name.partition(":")
-        references: dict[str, Mapping[str, object]] = {
-            "code": self.vocabularies,
-            "record": self.records,
-            "ref": self.entities,
+        while value_type.item is not None:
+            value_type = value_type.item
+        references: dict[TypeKind, Mapping[str, object]] = {
+            TypeKind.CODE: self.vocabularies,
+            TypeKind.RECORD: self.records,
+            TypeKind.REF: self.entities,
         }
-        known = references.get(prefix)
-        if type_name in PRIMITIVE_TYPES or (known is not None and target in known):
-            return
-        self._report(kind, name, field, f"unknown type {type_name!r}")
+        known = references.get(value_type.kind)
+        if known is not None and value_type.name not in known:
+            self._report(kind, name, field, f"unknown type {type_name!r}")
 
     def _attributes(
         self,
@@ -353,6 +380,8 @@ class _Checker:
         if (derivation.union is None) == (derivation.closure is None):
             self._report(kind, name, "derivation", "sets exactly one of union and closure")
             return
+        if derivation.union is not None and not derivation.union:
+            self._report(kind, name, "derivation.union", "names at least one relation")
         for member in derivation.union or ():
             relation = self.relations.get(member)
             if relation is None or relation.derivation is not None:
@@ -363,6 +392,20 @@ class _Checker:
             relation = self.relations.get(derivation.closure)
             if relation is None or relation.derivation is not None:
                 self._report(kind, name, "derivation.closure", f"{derivation.closure!r} is not a stored relation")
+            elif not (set(source.sources) <= set(relation.sources) and set(source.targets) <= set(relation.targets)):
+                # A closure only ever reaches the targets of the relation it walks.
+                message = f"{derivation.closure!r} does not connect the declared entity types"
+                self._report(kind, name, "derivation.closure", message)
+        self._check_derived_privacy(name, source, [*(derivation.union or ()), *filter(None, [derivation.closure])])
+
+    def _check_derived_privacy(self, name: str, source: RelationSource, inputs: Iterable[str]) -> None:
+        """A derived relation cannot be visible where a relation it derives from is not."""
+        derived = self.header.privacy_classes.get(source.privacy)
+        for member in inputs:
+            relation = self.relations.get(member)
+            member_class = self.header.privacy_classes.get(relation.privacy) if relation else None
+            if derived and member_class and not set(derived.variants) <= set(member_class.variants):
+                self._report("relations", name, "privacy", f"is less strict than {member!r}, which it derives from")
 
     def _known(
         self, kind: str, name: str, field: str, values: Iterable[str], known: Mapping[str, object], noun: str

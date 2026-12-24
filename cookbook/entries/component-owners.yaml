@@ -1,0 +1,30 @@
+id: component-owners
+question: Which teams own the component widget-api?
+status: draft
+publication: shared-org
+mcp_tool: component_owners
+graphql:
+  query: |
+    query ComponentOwners($component: ID!) {
+      org {
+        component(id: $component) {
+          ownedBy(first: 50) {
+            edges { node { id } }
+          }
+        }
+      }
+    }
+  variables:
+    component: "id:component-widget-api"
+  select: org.component.ownedBy.edges[].node.id
+python:
+  code: |
+    view.related("id:component-widget-api", "owns", direction="in")
+  select: "[].id"
+answers:
+  - revision: a
+    ids: ["id:team-alpha", "id:team-beta"]
+  - revision: owner-change
+    ids: ["id:team-alpha"]
+why: >
+  Alpha and Beta both declare ownership of widget-api. Beta drops it in the owner-change revision.

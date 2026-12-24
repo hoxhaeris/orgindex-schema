@@ -1,0 +1,30 @@
+id: org-descendants
+question: Which entities sit below the Engineering organization?
+status: draft
+publication: shared-org
+graphql:
+  query: |
+    query OrganizationDescendants($organization: ID!) {
+      org {
+        organization(id: $organization) {
+          descendants(first: 50) {
+            edges { node { id } }
+          }
+        }
+      }
+    }
+  variables:
+    organization: "id:org-engineering"
+  select: org.organization.descendants.edges[].node.id
+python:
+  code: |
+    view.descendants("id:org-engineering")
+  select: "[].id"
+answers:
+  - revision: a
+    ids: ["id:team-alpha", "id:team-beta", "id:team-gamma"]
+  - revision: move
+    ids: ["id:team-alpha", "id:team-beta"]
+why: >
+  Alpha, Beta and Gamma name Engineering as their parent. Gamma moves to Platform in the move
+  revision.

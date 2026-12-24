@@ -1,0 +1,37 @@
+id: team-context
+question: Which context documents apply to team Gamma, and where does each one come from?
+status: draft
+publication: shared-org
+graphql:
+  query: |
+    query TeamContext($team: ID!) {
+      org {
+        team(id: $team) {
+          resolvedContext {
+            name
+            types
+            source { id }
+          }
+        }
+      }
+    }
+  variables:
+    team: "id:team-gamma"
+  select: org.team.resolvedContext
+python:
+  code: |
+    view.context("id:team-gamma")
+  select: "[]"
+answers:
+  - revision: a
+    rows:
+      - {name: Engineering handbook, types: [operating_model], source: {id: "id:org-engineering"}}
+      - {name: Gamma tracker, types: [work_tracking_process], source: {id: "id:team-gamma"}}
+  - revision: move
+    rows:
+      - {name: Platform handbook, types: [operating_model], source: {id: "id:org-platform"}}
+      - {name: Gamma tracker, types: [work_tracking_process], source: {id: "id:team-gamma"}}
+why: >
+  Context resolves from the root down. Gamma's tracker supersedes only the work tracking facet of
+  the inherited handbook, which keeps its operating model facet. In the move revision Gamma
+  inherits Platform's handbook instead.

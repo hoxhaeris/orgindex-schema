@@ -1,0 +1,28 @@
+id: team-lead
+question: Who leads team Gamma?
+status: draft
+publication: shared-org
+graphql:
+  query: |
+    query TeamLead($team: ID!) {
+      org {
+        team(id: $team) {
+          roleHolders(filter: {role: {eq: "team_lead"}}, first: 50) {
+            edges { node { id } }
+          }
+        }
+      }
+    }
+  variables:
+    team: "id:team-gamma"
+  select: org.team.roleHolders.edges[].node.id
+python:
+  code: |
+    view.related("id:team-gamma", "role_holder", where={"role": "team_lead"})
+  select: "[].id"
+answers:
+  - revision: a
+    ids: ["ldap:erin"]
+why: >
+  The People exclusion removes Erin from Gamma's People stanza, but her team lead role is a
+  separate declaration that the exclusion does not touch.

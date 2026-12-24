@@ -1,0 +1,28 @@
+id: jira-component-teams
+question: Which teams map to the API component of the Jira project WIDGET?
+status: draft
+publication: shared-org
+graphql:
+  query: |
+    query JiraComponentTeams($jira: ID!) {
+      org {
+        jiraComponent(id: $jira) {
+          mappedBy(first: 50) {
+            edges { types node { id } }
+          }
+        }
+      }
+    }
+  variables:
+    jira: "jira:WIDGET/API"
+  select: org.jiraComponent.mappedBy.edges[].node.id
+python:
+  code: |
+    view.related("jira:WIDGET/API", "jira_mapping", direction="in")
+  select: "[].id"
+answers:
+  - revision: a
+    ids: ["id:team-alpha", "id:team-beta"]
+why: >
+  Alpha maps WIDGET/API as its main Jira and Beta as its bugs Jira. Gamma maps the WIDGET project
+  without a component, so it is not listed.

@@ -1,0 +1,31 @@
+id: person-teams
+question: Which teams is Bob an effective member of?
+status: draft
+publication: shared-org
+mcp_tool: teams_of_person
+graphql:
+  query: |
+    query PersonTeams($person: ID!) {
+      org {
+        employee(id: $person) {
+          effectiveMemberOf(first: 50) {
+            edges { node { id } }
+          }
+        }
+      }
+    }
+  variables:
+    person: "ldap:bob"
+  select: org.employee.effectiveMemberOf.edges[].node.id
+python:
+  code: |
+    view.related("ldap:bob", "effective_member", direction="in")
+  select: "[].id"
+answers:
+  - revision: a
+    ids: ["id:team-beta", "id:team-eng-everyone"]
+  - revision: b
+    ids: ["id:team-alpha", "id:team-beta", "id:team-eng-everyone"]
+why: >
+  Bob belongs to Beta, reaches Engineering Everyone through its recursive select, and joins Alpha
+  by role in revision B. Alpha Watchers copies Alpha's People only, so it never includes him.
